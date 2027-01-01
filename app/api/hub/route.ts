@@ -59,7 +59,13 @@ export async function POST(req: NextRequest) {
   let db: PoolClient
   try {
     db = await database().connect()
-  } catch {
+  } catch (e) {
+    console.error('DB_CONNECT_FAILED', {
+        configured: Boolean(process.env.DATABASE_URL),
+        caConfigured: Boolean(process.env.DATABASE_CA),
+        code: (e as {code?: string})?.code || 'UNKNOWN',
+        name: (e as Error)?.name
+    })
     return result(
       { error: 'Service temporarily unavailable. Please try again.' },
       503,
