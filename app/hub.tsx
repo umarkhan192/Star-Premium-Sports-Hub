@@ -108,6 +108,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
   const member = view.member,
     staff = view.role !== 'guest',
     c = view.settings
+  const bookingNotice = useBookingAlerts(view, demo)
   const refresh = useCallback(async () => {
     const n = ++seq.current
     try {
@@ -371,6 +372,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
   const showContinue = start !== null && !screen && active === 'booking'
   return (
     <>
+      {!screen && bookingNotice}
       <SiteNav
         active={active}
         settings={c}
@@ -1228,6 +1230,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
       )}
       {screen === 'staff' && staff && (
         <Modal title={view.role + ' dashboard'} workspace close={() => open()}>
+          {bookingNotice}
           <Staff
             key={view.role}
             {...{ view, send, busy, error, demo, sync, refresh }}
@@ -1437,5 +1440,70 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
         </Modal>
       )}
     </>
+  )
+}
+
+function useBookingAlerts(view: ReturnType<typeof project>, demo: boolean) {
+  const [unread, setUnread] = useState<string[]>([])
+  const memory = useRef(new Map<string, Set<string>>())
+  const {role, bookings} = view
+  const key = 'star-alerts-v1-' + (demo ? 'preview-' : 'live-') + role
+  useEffect(() => {
+    if (role === 'guest') {
+      setUnread([])
+      return
+    }
+    let known = memory.current.get(key)
+    const first = !known
+    if (!known) {
+      try {
+        const raw = localStorage.getItem(key)
+        if (raw) known = new Set<string>(JSON.parse(raw))
+      } catch {}
+    }
+    const fresh = bookings.filter(b => b.status !== 'Cancelled' &&
+      (known ? !known.has(b.id) : b.status === 'Pending'))
+    const seen = new Set(known)
+    for (const b of bookings) seen.add(b.id)
+    memory.current.set(key, seen)
+    try { localStorage.setItem(key, JSON.stringify([...seen])) } catch {}
+    const ids = fresh.map(b => b.id)
+    setUnread(old => first ? ids : [...new Set([...ids, ...old])])
+    if (ids.length && !first) {
+      try {
+        const audio = new AudioContext()
+        const tone = audio.createOscillator()
+        const gain = audio.createGain()
+        tone.frequency.value = 740
+        gain.gain.value = 0.05
+        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.35)
+        tone.connect(gain).connect(audio.destination)
+        tone.start()
+        tone.stop(audio.currentTime + 0.36)
+        window.setTimeout(() => { void audio.close().catch(() => {}) }, 700)
+      } catch {}
+    }
+  }, [bookings, key, role])
+  if (role === 'guest' || !unread.length) return null
+  const list = bookings.filter(b => unread.includes(b.id) && b.status !== 'Cancelled')
+  if (!list.length) return null
+  return (
+    <aside aria-label="Booking alerts" style={{
+      position:'fixed', bottom:'max(18px, env(safe-area-inset-bottom))', right:14,
+      width:'min(370px, calc(100vw - 28px))', maxHeight:'35dvh', overflow:'auto',
+      zIndex:9999, background:'#102d56',color:'white',padding:16,borderRadius:16,
+      boxShadow:'0 8px 35px #102d5633',fontSize:14,lineHeight:1.6
+    }}>
+      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+        <strong role="status">Booking alerts ({list.length})</strong>
+        <button type="button" onClick={() => setUnread([])}
+          style={{background:'#eef5ff',color:'#12345a',padding:'6px 12px',borderRadius:9}}>Dismiss</button>
+      </div>
+      {list.map(b => <div key={b.id} style={{borderTop:'1px solid #ffffff38',paddingTop:8,marginTop:8}}>
+        <strong>{activities[b.a]} · {b.status}</strong><br/>
+        {stamp(b.start)} · {range(b.start,b.duration)} PKT<br/>
+        {b.id} · {money(b.total)}
+      </div>)}
+    </aside>
   )
 }
