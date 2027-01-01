@@ -51,6 +51,7 @@ import {
 import { address, email, chat, contact, map, venue, photo } from '../lib/info'
 import { Whats, Logo, Modal, Method, Slip, EventLine } from './shared'
 import Staff from './staff'
+import { VisitorTour, BookingChoice, tourKey } from './welcome'
 import { OpeningStrip, TeamPlan } from './matchTools'
 import { SiteNav, Sport, navigation } from './navigation'
 import { MemberForm, MemberPage } from './membership'
@@ -118,6 +119,32 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
   const member = view.member,
     staff = view.role !== 'guest',
     c = view.settings
+  const tourChecked = useRef(false)
+  useEffect(() => {
+    if (demo || tourChecked.current) return
+    const params = new URLSearchParams(location.search)
+    const requested = params.get('tour') === '1'
+    if (fromAlert || params.has('staff') || screen || (location.hash && !requested)) {
+      tourChecked.current = true
+      return
+    }
+    if (!requested && sync === 'loading') return
+    tourChecked.current = true
+    if (document.querySelector('dialog[open]') || (!requested && (staff || member || last || selected !== null || window.scrollY > 80))) return
+    if (!requested) {
+      try { if (localStorage.getItem(tourKey)) return }
+      catch { try { if (sessionStorage.getItem(tourKey)) return } catch {} }
+    } else {
+      params.delete('tour')
+      window.history.replaceState(window.history.state, '', location.pathname + (params.size ? '?' + params : '') + location.hash)
+    }
+    show('tour')
+  }, [demo, fromAlert, sync, member, staff, last, screen, selected])
+  useEffect(() => {
+    if (screen!=='tour') return
+    try { localStorage.setItem(tourKey,'seen') }
+    catch { try { sessionStorage.setItem(tourKey,'seen') } catch {} }
+  },[screen])
   const { bookingNotice, unread, dismiss } = useBookingAlerts(view, demo)
   const refresh = useCallback(async () => {
     const n = ++seq.current
@@ -300,7 +327,8 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
   }
   function checkout() {
     request.current = uid()
-    open('checkout')
+    resumeBooking(false)
+    open(!staff && !member && !demo ? 'beforeBooking' : 'checkout')
   }
   function reserve(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -408,6 +436,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
           open('register')
         }}
         onStaff={openStaff}
+        onTour={() => open('tour')}
         onSlip={history}
         onActivity={(i) => {
           if (i !== a) setActivity(i)
@@ -1156,7 +1185,9 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
               </a>
             </div>
             <div>
-              <h3>Staff</h3>
+              <h3>Help &amp; staff</h3>
+              <button className="textButton" onClick={()=>open('tour')}>Website tour <ArrowRight /></button>
+              {!demo && <a href="/staff-demo">Staff demo <ArrowUpRight /></a>}
               <button className="textButton" onClick={openStaff}>
                 {staff ? 'Dashboard' : 'Staff login'}
                 <LogIn />
@@ -1176,6 +1207,26 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
           </div>
         </div>
       </footer>
+      {screen === 'tour' && (
+        <VisitorTour member={!!member || staff} finish={(action)=>{
+          if(action==='register'&&!staff){
+            resumeBooking(false)
+            open(member?'member':'register')
+          } else {
+            open()
+            if(action==='book') requestAnimationFrame(()=>document.getElementById('booking')?.scrollIntoView())
+          }
+        }}/>
+      )}
+      {screen === 'beforeBooking' && (
+        start===null || staff || member ? (
+          <Modal title="Review your selection" close={()=>open()}>
+            <p>{start===null?'This slot is no longer available. Please select another time.':'Your sign-in has changed. Please review the booking again.'}</p>
+            <button className="primary full" onClick={()=>open()}>Back to booking</button>
+          </Modal>
+        ) : <BookingChoice activity={activities[a]} cricket={a===0} when={stamp(start)+' · '+range(start,duration)+' PKT'} price={money(total)}
+           close={()=>open()} choose={(s)=>{resumeBooking(s!=='checkout');open(s)}}/>
+      )}
       {['signIn', 'register', 'member'].includes(screen) && !staff && (
         <Modal
           title={
@@ -1185,7 +1236,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                 ? 'Create account'
                 : 'Member login'
           }
-          close={() => open(continueBooking ? 'checkout' : '')}
+          close={() => open(continueBooking ? (!member && !demo ? 'beforeBooking' : 'checkout') : '')}
         >
           {member ? (
             <MemberPage
@@ -1214,7 +1265,10 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
               join={screen === 'register'}
               error={error}
               submit={(f) =>
-                send(f, () => open(continueBooking ? 'checkout' : 'member'))
+                send(f, () => {
+                  open(continueBooking ? 'checkout' : 'member')
+                  resumeBooking(false)
+                })
               }
               change={() => open(screen === 'register' ? 'signIn' : 'register')}
             />
@@ -1275,6 +1329,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
               {demo ? 'Open dashboard' : 'Sign in'} <ArrowRight />
             </button>
           </form>
+          {!demo && <a className="practiceLogin" href="/staff-demo">Explore the staff demo <ArrowRight size={16}/></a>}
         </Modal>
       )}
       {screen === 'staff' && staff && (

@@ -6,6 +6,7 @@ import {
   ChevronRight,
   CircleUserRound,
   House,
+  Compass,
   Images,
   LayoutDashboard,
   LogIn,
@@ -69,6 +70,7 @@ type NavigationProps = {
   staff: boolean
   hideDock: boolean
   hasSlip: boolean
+  onTour?: () => void
   onAccount: () => void
   onRegister: () => void
   onSlip: () => void
@@ -83,6 +85,7 @@ export function SiteNav({
   staff,
   hideDock,
   hasSlip,
+  onTour,
   onAccount,
   onRegister,
   onSlip,
@@ -169,6 +172,7 @@ export function SiteNav({
           )}
           {!member && actionRow('Create account', UserRoundPlus, onRegister)}
           {hasSlip && actionRow('My booking', Ticket, onSlip)}
+          {onTour && actionRow('Website tour', Compass, onTour)}
           {actionRow('Staff login', LogIn, onStaff)}
         </>
       )}

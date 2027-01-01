@@ -224,6 +224,7 @@ export function Slip({ b, demo }: { b: Booking; demo: boolean }) {
           <Printer />
           Print / Save PDF
         </button>
+        {demo ? <small>Practice only · WhatsApp sharing is disabled</small> : <>
         <a
           className="ghost"
           href={'https://wa.me/?text=' + encodeURIComponent(message)}
@@ -234,6 +235,7 @@ export function Slip({ b, demo }: { b: Booking; demo: boolean }) {
           Share via WhatsApp
         </a>
         {customerChat && <a className="ghost" href={'https://wa.me/' + customerChat + '?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">Send to customer</a>}
+        </>}
       </div>
     </div>
   )

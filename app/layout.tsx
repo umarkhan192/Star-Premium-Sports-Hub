@@ -9,6 +9,7 @@ import './counter8.css'
 import './invoice8.css'
 import './stadium.css'
 import './phonePush.css'
+import './welcome.css'
 export const viewport = {
   width: 'device-width',
   initialScale: 1,

@@ -3,6 +3,7 @@ import Calendar7 from './calendar7'
 import { useState, useRef } from 'react'
 import {
   Bell,
+  GraduationCap,
   LogOut,
   Plus,
   ArrowLeft,
@@ -44,6 +45,13 @@ import { StaffReward } from './membership'
 import Overview, { BookingList } from './overview'
 import { Logo, Method, Slip, EventLine } from './shared'
 type Props = {
+  practice?: {
+    tab: string
+    selected?: string
+    guide: React.ReactNode
+    alerts: React.ReactNode
+    done: (action:string)=>void
+  }
   fromAlert: boolean
   unread: string[]
   dismiss: (id?: string) => void
@@ -68,6 +76,7 @@ const fields = (e: React.FormEvent<HTMLFormElement>) => {
 }
 export default function Staff({
   view: v,
+  practice,
   send,
   busy,
   error,
@@ -86,9 +95,9 @@ export default function Staff({
   const [status, statusOf] = useState(''),
     [limit, showMore] = useState(20)
   const [tab, switchTo] = useState(
-      fromAlert || v.role === 'cashier' ? 'Bookings' : 'Overview',
+      practice?.tab ?? (fromAlert || v.role === 'cashier' ? 'Bookings' : 'Overview'),
     ),
-    [id, pick] = useState(''),
+    [id, pick] = useState(practice?.selected || ''),
     [query, search] = useState(''),
     [filter, setFilter] = useState(''),
     [notice, note] = useState('')
@@ -223,12 +232,18 @@ export default function Staff({
       .join('\r\n')
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
-    a.download = 'star-' + from + '-' + to + '.csv'
+    a.download = (demo ? 'DEMO-star-' : 'star-') + from + '-' + to + '.csv'
     a.click()
+    practice?.done('report')
     setTimeout(() => URL.revokeObjectURL(a.href), 3000)
   }
   return (
-    <div className={'desk ' + v.role}>
+    <div className={'desk ' + v.role} onChange={practice ? e => {
+      if((e.target as Element).closest('.invoiceFormat'))practice.done('receipt')
+    } : undefined} onClick={practice ? e=>{
+      if((e.target as Element).closest('.calendar7 [aria-pressed]'))practice.done('week')
+      if((e.target as Element).closest('.ownerOverview button'))practice.done('overview')
+    } : undefined}>
       <dialog
         ref={inbox}
         onClose={() => setViewingAlerts(false)}
@@ -245,6 +260,7 @@ export default function Staff({
             <X size={20} />
           </button>
         </div>
+        {practice?.alerts}
         {!demo && <PhoneAlerts role={v.role} visible={viewingAlerts} />}
         <div className="inboxActions">
           <button
@@ -399,6 +415,10 @@ export default function Staff({
           </div>
         </div>
         <div className="staff">
+          {practice?.guide}
+          {!demo && <a className="staffPracticeLink noPrint" href={'/staff-demo?role='+v.role}>
+            <GraduationCap size={18}/> Staff demo <ArrowUpRight size={15}/>
+          </a>}
           <div className="titleRow noPrint">
             <div>
               <h2>{b ? 'Booking details' : tab}</h2>
@@ -518,6 +538,7 @@ export default function Staff({
                       placeholder="Name, phone or ID"
                       onChange={(e) => {
                         search(e.target.value)
+                        if (e.target.value.trim()) practice?.done('search')
                         showMore(20)
                       }}
                     />
@@ -668,7 +689,7 @@ export default function Staff({
                     </b>
                   </div>
                   <p>
-                    {b.name} · <a href={'tel:' + b.phone}>{b.phone}</a>
+                    {b.name} · {demo ? b.phone : <a href={'tel:' + b.phone}>{b.phone}</a>}
                     <br />
                     Booked by {b.by}
                   </p>
@@ -755,6 +776,7 @@ export default function Staff({
                       <button
                         className="dark"
                         disabled={busy}
+                        data-practice="confirm"
                         onClick={() =>
                           change({ action: 'confirm', id }, 'Booking approved')
                         }
@@ -766,6 +788,7 @@ export default function Staff({
                       <button
                         className="dark"
                         disabled={busy}
+                        data-practice="complete"
                         onClick={() =>
                           change(
                             { action: 'complete', id },
@@ -780,6 +803,7 @@ export default function Staff({
                       <button
                         className="ghost"
                         disabled={busy}
+                        data-practice="cancel"
                         onClick={() => {
                           if (
                             confirm('Cancel this booking and release its slot?')
@@ -806,6 +830,7 @@ export default function Staff({
                             : b.total > paid(b)) && (
                             <form
                               className="mini"
+                              data-practice={refund ? 'refund' : 'payment'}
                               key={String(refund) + paid(b) + '-' + b.total}
                               onSubmit={(e) => {
                                 const f = fields(e)
@@ -888,7 +913,7 @@ export default function Staff({
                       duration: Number(f.duration),
                       block: f.block === 'on',
                     },
-                    'Published on the homepage.',
+                    demo ? 'Event saved in practice only.' : 'Published on the homepage.',
                     () => form.reset(),
                   )
                 }}

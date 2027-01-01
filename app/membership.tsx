@@ -105,8 +105,7 @@ export function MemberForm({
           </label>
           {join && (
             <small>
-              Use your own number. This local version has no SMS verification or
-              password reset.
+              Use your own number. SMS verification and password reset are unavailable.
             </small>
           )}
           {error && (

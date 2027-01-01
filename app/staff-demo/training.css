@@ -1,0 +1,518 @@
+.trainingLobby,
+.practiceMode {
+  color: var(--ink);
+  background: #f5f8fc;
+}
+.trainingLobby {
+  max-width: 1080px;
+  padding: 0 24px 42px;
+  margin: 0 auto;
+}
+.trainingLobby nav,
+.trainingLobby nav a,
+.practiceHero span,
+.practiceHero button,
+.practiceRoles button > span,
+.practiceRoles strong,
+.practiceBar,
+.practiceBar b,
+.practiceBar button,
+.lessonGuide .lessonHeader,
+.lessonGuide .lessonHeader strong,
+.lessonGuide button,
+.lessonGuide .lessonFooter,
+.practiceMenu button,
+.courseTools,
+.sampleAlerts b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trainingLobby nav {
+  height: 87px;
+  justify-content: space-between;
+}
+.trainingLobby nav a {
+  padding: 0;
+  color: #1546ad;
+  font-weight: 750;
+  font-size: 14px;
+}
+.trainingLobby nav a:first-child {
+  color: var(--ink);
+}
+.practiceHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #081932;
+  border-radius: 24px;
+  color: white;
+}
+.practiceHero img,
+.practiceHero:after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+  z-index: -1;
+}
+.practiceHero:after {
+  content: '';
+  background: linear-gradient(
+    90deg,
+    #061733 2%,
+    #071935f0 30%,
+    #061832aa 55%,
+    #06183214
+  );
+}
+.practiceHero > div {
+  width: min(600px, 100%);
+  padding: clamp(26px, 4vw, 52px);
+}
+.practiceHero span {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #ffda72;
+  font-weight: 800;
+}
+.practiceHero h1 {
+  font:
+    800 clamp(36px, 5vw, 60px) / 1.08 Jakarta,
+    sans-serif;
+  letter-spacing: -0.055em;
+  color: white;
+  margin: 16px 0;
+  text-transform: none;
+}
+.practiceHero p,
+.practiceRoles p {
+  font-size: 15px;
+  line-height: 1.68;
+  margin: 0;
+}
+.practiceHero p {
+  color: #e0ebff;
+  max-width: 420px;
+}
+.practiceHero button {
+  border-radius: 10px;
+  color: white;
+  background: #ffffff12;
+  border: 1px solid #ffffff5c;
+  padding: 11px 16px;
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.practiceHero button:hover {
+  background: #ffffff30;
+}
+.practiceRoles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.practiceRoles button {
+  border: 1px solid #d7e0f0;
+  background: white;
+  border-radius: 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 25px;
+  box-shadow: 0 5px 15px #14306c05;
+}
+.practiceRoles button:hover {
+  border-color: #2869d7;
+  box-shadow: 0 10px 30px #12326811;
+}
+.practiceRoles button > span {
+  color: #144fb2;
+  justify-content: space-between;
+}
+.practiceRoles button > span svg {
+  box-sizing: content-box;
+  padding: 13px;
+  background: #ecf3ff;
+  border-radius: 14px;
+}
+.practiceRoles small {
+  font-size: 12px;
+  font-weight: 750;
+  color: #526986;
+}
+.practiceRoles b {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+  margin: 18px 0 6px;
+}
+.practiceRoles p {
+  font-size: 14px;
+  color: #425777;
+  margin-bottom: 20px;
+}
+.practiceRoles strong {
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid #e2e9f4;
+  color: var(--club);
+  font-size: 14px;
+}
+.trainingNote {
+  color: #506685;
+  text-align: center;
+  font-size: 13px;
+}
+.practiceMode {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.practiceBar {
+  background: #081932;
+  border-bottom: 1px solid #284463;
+  min-height: 53px;
+  padding: 5px 22px;
+  color: #fff;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.practiceBar b {
+  color: #ffdc77;
+  text-transform: capitalize;
+}
+.practiceBar button {
+  font-weight: 750;
+  min-height: 40px;
+  font-size: 13px;
+  justify-content: center;
+  padding: 5px 12px;
+  gap: 5px;
+  border-radius: 8px;
+}
+.practiceBar button:first-child,
+.practiceBar button:hover {
+  background: #ffffff18;
+}
+.practiceBar button:first-child span {
+  color: #cddfff;
+  margin-left: 4px;
+}
+.practiceBar button:last-child {
+  gap: 4px;
+}
+.practiceBar button:focus-visible {
+  outline-color: #ffdc77;
+}
+.trainingDesk {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.trainingDesk .lessonGuide {
+  margin-bottom: 20px;
+  padding: 18px 22px;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #c4d4ee;
+  border-left: 4px solid var(--club);
+  box-shadow: 0 4px 12px #0c1b4705;
+  text-align: left;
+}
+.lessonGuide .lessonHeader {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lessonGuide .lessonHeader > span,
+.lessonGuide .lessonHeader strong,
+.lessonGuide .lessonHeader button {
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #1248b3;
+}
+.lessonGuide .lessonHeader strong {
+  color: #086143;
+  gap: 3px;
+}
+.lessonGuide .lessonHeader button {
+  margin-left: auto;
+  min-height: 32px;
+  gap: 4px;
+}
+.desk .lessonGuide h2 {
+  font:
+    800 22px/1.2 Jakarta,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: #0c2040;
+  margin: 5px 0;
+  text-transform: none;
+}
+.desk .lessonGuide p {
+  font:
+    500 14px/1.6 Jakarta,
+    sans-serif;
+  margin: 7px 0 14px;
+  color: #33496a;
+  max-width: 830px;
+}
+.lessonGuide .lessonFooter {
+  background: transparent;
+  border: none;
+  line-height: 1.2;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+.lessonGuide .lessonFooter button,
+.courseTools button,
+.sampleAlerts button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 750;
+  color: #164bac;
+  min-height: 40px;
+  border-radius: 9px;
+  background: #ebf2ff;
+  padding: 6px 12px;
+}
+.lessonGuide .lessonFooter button:last-child {
+  background: var(--club);
+  color: white;
+}
+.lessonGuide .lessonFooter button:hover,
+.sampleAlerts button:hover {
+  filter: brightness(0.94);
+}
+.practiceMenu progress {
+  width: 100%;
+  border: 0;
+  height: 7px;
+  accent-color: #1551cb;
+}
+.practiceMenu > b {
+  text-transform: capitalize;
+}
+.practiceMenu p,
+.practiceBooking p,
+.sampleAlerts p,
+.sampleAlerts small {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #405472;
+}
+.practiceMenu > button {
+  width: 100%;
+  border-top: 1px solid #e3eaf6;
+  padding: 10px 8px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  color: #16335b;
+}
+.practiceMenu > button:hover,
+.practiceMenu > button[aria-current] {
+  background: #f0f5ff;
+  color: #1045a0;
+}
+.practiceMenu > button span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  font-size: 12px;
+  color: #1648a8;
+  border: 1px solid #d3dff1;
+  border-radius: 50%;
+}
+.practiceMenu > button span svg {
+  color: #006d43;
+}
+.practiceMenu > button > svg {
+  margin-left: auto;
+}
+.courseTools {
+  justify-content: space-between;
+  margin: 10px 0 15px;
+}
+.courseTools button:last-child {
+  background: #fff0ec;
+  color: #932a21;
+}
+.practiceBooking > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.practiceBooking fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.practiceBooking .full {
+  margin-top: 16px;
+}
+.sampleAlerts {
+  background: #f3f7ff;
+  padding: 14px;
+  color: #103468;
+  margin: 10px 0;
+  border: 1px solid #d4e1f5;
+  border-radius: 12px;
+}
+.sampleAlerts p {
+  margin: 8px 0;
+}
+.sampleAlerts button {
+  background: #144ab8;
+  color: #fff;
+  margin: 2px 4px 5px 0;
+}
+.sampleAlerts small {
+  display: block;
+  margin-top: 6px;
+}
+.trainingDesk .trainingTarget {
+  outline: 3px solid #de8b09 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #ffe5a3 !important;
+}
+@media (max-width: 700px) {
+  .trainingLobby {
+    padding: 0 14px 29px;
+  }
+  .trainingLobby nav {
+    height: 72px;
+  }
+  .trainingLobby .brand {
+    font-size: 16px;
+  }
+  .trainingLobby .brand img {
+    width: 38px;
+    height: 38px;
+  }
+  .trainingLobby .brand small {
+    font-size: 10px;
+  }
+  .trainingLobby nav a {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .practiceHero {
+    border-radius: 17px;
+  }
+  .practiceHero:after {
+    background: linear-gradient(90deg, #04142eea, #04142ea3);
+  }
+  .practiceHero > div {
+    padding: 24px 20px;
+  }
+  .practiceHero p {
+    font-size: 14px;
+  }
+  .practiceRoles {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 15px 0;
+  }
+  .practiceRoles button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 17px 19px;
+    border-radius: 15px;
+    position: relative;
+  }
+  .practiceRoles button > span {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  .practiceRoles button > span svg {
+    display: none;
+  }
+  .practiceRoles b {
+    margin: 0;
+    font-size: 21px;
+  }
+  .practiceRoles p {
+    grid-column: 1/-1;
+    margin: 5px 0 9px;
+    font-size: 13px;
+  }
+  .practiceRoles strong {
+    grid-column: 1/-1;
+    padding-top: 11px;
+    font-size: 13px;
+  }
+  .practiceBar {
+    min-height: 48px;
+    padding: 4px 9px;
+    gap: 3px;
+  }
+  .practiceBar b,
+  .practiceBar button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .practiceBar button {
+    padding: 4px 7px;
+  }
+  .practiceBar b span,
+  .practiceBar button:last-child span {
+    display: none;
+  }
+  .trainingDesk .lessonGuide {
+    padding: 12px 14px 15px;
+  }
+  .desk .lessonGuide h2 {
+    font-size: 20px;
+  }
+  .desk .lessonGuide p {
+    font-size: 13px;
+  }
+  .lessonGuide .lessonFooter {
+    gap: 5px;
+  }
+  .lessonGuide .lessonFooter button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .lessonGuide .lessonFooter button:last-child {
+    margin-left: auto;
+  }
+  .lessonGuide .lessonHeader strong {
+    width: 100%;
+    order: 3;
+  }
+}
+@media (max-width: 365px) {
+  .practiceBar b svg,
+  .practiceBar button:first-child span,
+  .lessonGuide .lessonFooter button:last-child svg {
+    display: none;
+  }
+  .lessonGuide .lessonFooter button {
+    padding: 5px 8px;
+  }
+}
+@media print {
+  .practiceMode,
+  .trainingDesk {
+    display: block;
+    overflow: visible;
+    height: auto;
+  }
+}

@@ -31,6 +31,7 @@ const css = [
   'counter8',
   'invoice8',
   'stadium',
+  'welcome',
 ]
   .map((n) => readFileSync('app/' + n + '.css', 'utf8'))
   .join('\n')
