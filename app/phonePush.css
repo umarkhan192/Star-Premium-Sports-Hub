@@ -1,0 +1,102 @@
+.staffInbox .phonePush {
+  text-align: left;
+  border: 1px solid #d5e3fa;
+  border-radius: 14px;
+  padding: 14px;
+  background: #f5f8ff;
+  color: #102844;
+  line-height: 1.55;
+}
+.phonePush .phoneHeading,
+.phonePush .phoneButtons,
+.phonePush .phoneRole,
+.phonePush button,
+.phonePush p[role='status'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phoneHeading > b {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.phoneHeading > span {
+  margin-left: auto;
+  padding: 3px 9px;
+  background: #e4ebf6;
+  color: #425570;
+  font-size: 12px;
+  font-weight: 750;
+  border-radius: 20px;
+}
+.phoneHeading > span[data-on='true'] {
+  background: #cef4e4;
+  color: #085c40;
+}
+.staffInbox .phonePush p {
+  font-size: 13px;
+  margin: 8px 0;
+  color: #435575;
+}
+.staffInbox .phonePush p[role='alert'] {
+  color: #94221b;
+}
+.staffInbox .phonePush p[role='status'] {
+  color: #0b5943;
+}
+.phonePush p[role='status'] svg {
+  flex: none;
+}
+.phoneButtons {
+  flex-wrap: wrap;
+}
+.phonePush button {
+  min-height: 43px;
+  font:
+    700 13px Jakarta,
+    sans-serif;
+  border-radius: 9px;
+  padding: 8px 11px;
+  justify-content: center;
+}
+.phonePush .phoneButtons button {
+  background: #164fc8;
+  color: white;
+  flex: 1 1 auto;
+}
+.phonePush .phoneButtons button.phoneOff {
+  color: #183059;
+  background: white;
+  border: 1px solid #b7c9e3;
+}
+.phonePush details {
+  border-top: 1px solid #d5e3fa;
+  margin-top: 12px;
+}
+.phonePush summary {
+  padding: 10px 0 2px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #18469c;
+  font-weight: 700;
+}
+.phoneRole {
+  justify-content: space-between;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.phoneRole button {
+  color: #94221b;
+}
+.phonePush .phoneRetry {
+  color: #124da5;
+  text-decoration: underline;
+}
+.phonePush button:disabled {
+  opacity: 0.5;
+}
+.phonePush button:focus-visible,
+.phonePush summary:focus-visible {
+  outline: 3px solid #288aff;
+  outline-offset: 2px;
+}

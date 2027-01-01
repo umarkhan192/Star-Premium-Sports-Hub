@@ -96,6 +96,14 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
   const [period, segment] = useState('All'),
     [peek, reveal] = useState(false)
   const storageKey = demo ? 'star-preview-last-v3' : 'star-last-false'
+  const [fromAlert, setFromAlert] = useState(false)
+  useEffect(() => {
+    if (demo || new URLSearchParams(location.search).get('staff') !== 'bookings') return
+    setFromAlert(true)
+    show('staff')
+    // This route only opens the existing staff sign-in or dashboard.
+    window.history.replaceState(window.history.state, '', location.pathname)
+  }, [demo])
   const touch = useRef([0, 0])
   function changePhoto(step: number) {
     slide((current) => (current + step + slides.length) % slides.length)
@@ -1213,7 +1221,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
           )}
         </Modal>
       )}
-      {(screen === 'login' || (screen === 'staff' && !staff)) && (
+      {(screen === 'login' || (screen === 'staff' && !staff && sync !== 'loading')) && (
         <Modal title={demo ? 'Staff demo' : 'Staff login'} close={() => open()}>
           <form
             onSubmit={(e) => {
@@ -1274,6 +1282,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
           {bookingNotice}
           <Staff
             key={view.role}
+            fromAlert={fromAlert}
             unread={unread}
             dismiss={dismiss}
             {...{ view, send, busy, error, demo, sync, refresh }}

@@ -8,6 +8,7 @@ import './calendar7.css'
 import './counter8.css'
 import './invoice8.css'
 import './stadium.css'
+import './phonePush.css'
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -39,7 +40,9 @@ export const metadata = {
     images: [image],
   },
   twitter: { card: 'summary_large_image', title, description, images: [image] },
-  icons: { icon: '/badge.png' },
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'Star Hub' },
+  icons: { icon: '/badge.png', apple: '/star-192.png' },
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

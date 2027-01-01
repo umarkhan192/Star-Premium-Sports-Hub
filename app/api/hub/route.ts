@@ -1,3 +1,5 @@
+import { after } from 'next/server'
+import { deviceCookie, hasPushPhones, notifyBooking, removePhone } from '../../../lib/staffPush'
 
 import type { PoolClient } from 'pg'
 
@@ -206,13 +208,23 @@ export async function POST(req: NextRequest) {
       if (!linked)
         throw Error('Check the member ID and registered mobile number.')
     }
+    // Revocation shares the hub lock with updates from the phone settings route.
+    const forgetPhone = token !== undefined && removePhone(data, req.cookies.get(deviceCookie)?.value, role)
+    const bookingCount = data.bookings.length
     const slip = act(data, f, role, undefined, linked)
-    if (!['view', 'lookup'].includes(f.action))
+    const newBooking = f.action === 'book' && data.bookings.length > bookingCount ? data.bookings[0] : undefined
+    if (forgetPhone || !['view', 'lookup'].includes(f.action))
       await execute(db, 'INSERT INTO star_hub.hub VALUES (1,$1) ON CONFLICT (id) DO UPDATE SET content=EXCLUDED.content', 
         JSON.stringify(data),
       )
     await db.query('COMMIT')
+    if (newBooking && hasPushPhones(data)) {
+      // An idempotent retry returns its previous slip without adding a booking.
+      try { after(() => notifyBooking(newBooking)) }
+      catch { console.error('STAFF_PUSH_SCHEDULE_FAILED') }
+    }
     const response = result({ view: project(data, role, member), slip })
+    if (forgetPhone || token === '') response.cookies.delete(deviceCookie)
     if (token !== undefined)
       response.cookies.set('star-session', token, {
         httpOnly: true,

@@ -22,7 +22,8 @@
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "server-only": "0.0.1"
+    "server-only": "0.0.1",
+    "web-push": "4.0.0"
   },
   "devDependencies": {
     "@types/node": "^24",
@@ -30,6 +31,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "esbuild": "^0.27.4",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@types/web-push": "3.6.4"
   }
 }

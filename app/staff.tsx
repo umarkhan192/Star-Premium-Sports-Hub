@@ -1,3 +1,4 @@
+import PhoneAlerts from './phoneAlerts'
 import Calendar7 from './calendar7'
 import { useState, useRef } from 'react'
 import {
@@ -43,6 +44,7 @@ import { StaffReward } from './membership'
 import Overview, { BookingList } from './overview'
 import { Logo, Method, Slip, EventLine } from './shared'
 type Props = {
+  fromAlert: boolean
   unread: string[]
   dismiss: (id?: string) => void
   view: View
@@ -76,6 +78,7 @@ export default function Staff({
   refresh,
   clearError,
   demo,
+  fromAlert,
   unread,
   dismiss,
 }: Props) {
@@ -83,7 +86,7 @@ export default function Staff({
   const [status, statusOf] = useState(''),
     [limit, showMore] = useState(20)
   const [tab, switchTo] = useState(
-      v.role === 'cashier' ? 'Bookings' : 'Overview',
+      fromAlert || v.role === 'cashier' ? 'Bookings' : 'Overview',
     ),
     [id, pick] = useState(''),
     [query, search] = useState(''),
@@ -108,6 +111,7 @@ export default function Staff({
     ['Net cash movement', stats.cash],
   ]
   const inbox = useRef<HTMLDialogElement>(null)
+  const [viewingAlerts, setViewingAlerts] = useState(false)
   const [sport, setSport] = useState(-1)
   const rows =
     tab !== 'Bookings'
@@ -227,6 +231,7 @@ export default function Staff({
     <div className={'desk ' + v.role}>
       <dialog
         ref={inbox}
+        onClose={() => setViewingAlerts(false)}
         className="staffInbox noPrint"
         aria-label="Booking notifications"
       >
@@ -240,6 +245,7 @@ export default function Staff({
             <X size={20} />
           </button>
         </div>
+        {!demo && <PhoneAlerts role={v.role} visible={viewingAlerts} />}
         <div className="inboxActions">
           <button
             onClick={() => {
@@ -356,7 +362,7 @@ export default function Staff({
               type="button"
               className="alertBell"
               aria-label={'Booking notifications, ' + unread.length + ' unread'}
-              onClick={() => inbox.current?.showModal()}
+              onClick={() => { setViewingAlerts(true); inbox.current?.showModal() }}
             >
               <Bell size={19} />
               {unread.length > 0 && (
