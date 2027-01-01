@@ -1,0 +1,1014 @@
+:root {
+  --black: #0c1c1c;
+  --gold: #ffca30;
+  --line: #dfe4e3;
+  --paper: #f5f7f6;
+  --muted: #586867;
+  --forest: #103f34;
+  --shadow: 0 4px 14px #13282406;
+}
+html {
+  scroll-padding-top: 80px;
+}
+body {
+  letter-spacing: -0.012em;
+}
+header {
+  background: #091514;
+  color: white;
+  border-color: #ffffff20;
+}
+.navbar {
+  height: 76px;
+}
+nav a {
+  font-weight: 700;
+}
+nav a.active:after {
+  left: 15%;
+  right: 15%;
+  height: 3px;
+  border-radius: 3px;
+}
+.navEnd .login {
+  color: #e8edeb;
+  min-height: 44px;
+}
+.navEnd .login:hover {
+  color: var(--gold);
+}
+.whatsapp {
+  background: #ffffff09;
+  border-color: #ffffff36;
+  min-height: 44px;
+}
+.hero {
+  background: #081616;
+}
+.hero .heroImg {
+  object-position: 61% 27%;
+  animation: fadeIn 0.45s ease-out;
+}
+.hero:after {
+  background:
+    linear-gradient(
+      90deg,
+      #041513ed 0%,
+      #051817b8 27%,
+      #05171520 58%,
+      transparent 84%
+    ),
+    linear-gradient(0deg, #051610dc, transparent 32%);
+}
+.heroWrap {
+  min-height: clamp(530px, 42vw, 682px);
+  padding: 48px 0 105px;
+}
+.heroWrap:after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background: #ffffff12;
+  bottom: 0;
+}
+.heroCopy {
+  position: relative;
+}
+.heroCopy .location {
+  font-size: 11px;
+  color: #f9fbf7;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.hero h1 {
+  font-size: clamp(80px, 7.6vw, 121px);
+  line-height: 0.89;
+  margin: 17px 0 26px -3px;
+  letter-spacing: -0.025em;
+}
+.hero h1 em {
+  position: relative;
+  display: inline-block;
+  color: #ffcc32;
+}
+.hero h1 em svg {
+  position: absolute;
+  width: 104%;
+  height: 13px;
+  left: -3%;
+  bottom: -13px;
+  transform: rotate(-2deg);
+}
+.heroCopy p {
+  font-size: 16px;
+  max-width: 490px;
+  line-height: 1.55;
+  color: #e4ebe8;
+}
+.heroRates {
+  display: flex;
+  gap: 21px;
+  align-items: center;
+  margin-top: 19px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.heroRates span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.heroRates svg {
+  width: 19px;
+  height: 19px;
+  color: var(--gold);
+  margin-right: 2px;
+}
+.heroRates span:last-child svg {
+  color: #bce0ff;
+}
+.heroRates small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c9d1ce;
+  margin-left: -4px;
+}
+.heroRates i {
+  width: 1px;
+  height: 19px;
+  background: #ffffff45;
+}
+.heroActions {
+  margin-top: 26px;
+}
+.heroActions a {
+  min-height: 52px;
+  border-radius: 9px;
+}
+.heroActions .outline {
+  backdrop-filter: blur(8px);
+  background: #ffffff0b;
+}
+.heroActions .outline:hover {
+  background: #ffffff20;
+}
+.carousel {
+  bottom: 99px;
+}
+.carousel button {
+  width: 44px;
+  height: 44px;
+}
+#booking {
+  position: relative;
+  padding-top: 0;
+  margin-top: -54px;
+  scroll-margin-top: 16px;
+}
+#booking .sports {
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #fff;
+  box-shadow:
+    0 9px 32px #11262212,
+    0 1px 2px #1126220d;
+  padding: 8px;
+  border-radius: 19px;
+  margin-bottom: 44px;
+}
+#booking .sports button {
+  border: 0;
+  min-height: 96px;
+  padding: 16px clamp(14px, 2.1vw, 34px);
+  gap: 18px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+#booking .sports button[aria-pressed='true'] {
+  background: #102c29;
+  color: #fff;
+  box-shadow: none;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sports button[aria-pressed='true']::after,
+.numbers button:first-child:after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 64%;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 7px,
+    #ffffff0e 7px 8px
+  );
+  mask-image: linear-gradient(90deg, transparent, #000);
+  pointer-events: none;
+}
+#booking .sports button[aria-pressed='false']:hover {
+  background: #f3f7f6;
+}
+.sportArt {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #fff1cf;
+  color: #845005;
+  transform: skew(-6deg);
+}
+.sports button:last-child .sportArt {
+  background: #dcf5ee;
+  color: #19705d;
+}
+.sports button:nth-child(2) .sportArt {
+  background: #ffece2;
+  color: #bb5227;
+}
+#booking .sports button[aria-pressed='true'] .sportArt {
+  background: var(--gold);
+  color: #101d19;
+}
+.sportArt svg {
+  width: 32px;
+  height: 32px;
+  transform: skew(6deg);
+}
+#booking .sports b {
+  font-size: clamp(17px, 1.35vw, 22px);
+  letter-spacing: -0.045em;
+}
+#booking .sports small {
+  font-size: 13px;
+  font-weight: 550;
+}
+#booking .sports button[aria-pressed='true'] small {
+  color: #d6e4e1;
+}
+.sports .tick,
+.cardArrow {
+  position: static;
+  width: 21px;
+  height: 21px;
+  margin-left: auto;
+  color: #172621;
+}
+.sports .cardArrow {
+  color: #80918e;
+}
+.sectionTitle h2 {
+  font-size: clamp(38px, 3.2vw, 52px);
+}
+.sectionTitle h2:before {
+  width: 5px;
+  box-shadow: 7px 0 0 #ffca3075;
+  margin-right: 21px;
+}
+.picker,
+.summary {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: #fff;
+  padding: clamp(21px, 2vw, 33px);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.picker h3,
+.summary h3 {
+  font-size: 20px;
+}
+.dateHead {
+  margin: 0 0 19px;
+}
+.dateNav,
+.segments,
+.segments button,
+.pickLine,
+#timeGrid h3,
+.password button {
+  display: flex;
+  align-items: center;
+}
+.dateNav {
+  gap: 10px;
+}
+.datePick {
+  font-size: 14px;
+  min-height: 42px;
+}
+.dateNav .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.dates button {
+  padding: 12px 0;
+}
+.dates strong {
+  font-size: 21px;
+}
+.dates button[aria-pressed='true'],
+.slots button[aria-pressed='true'] {
+  color: #0c201d;
+  background: var(--gold);
+  border-color: #f4bd1a;
+}
+.dates button[aria-pressed='true'] small,
+.slots button[aria-pressed='true'] small {
+  color: #18261c;
+}
+.options {
+  padding: 22px 0;
+}
+.pricing span {
+  font-size: 12px;
+}
+#timeGrid h3 {
+  gap: 8px;
+}
+#timeGrid h3 small {
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 2px 5px;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.segments {
+  background: #eff3f2;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 11px;
+}
+.segments button {
+  padding: 0 13px;
+  min-height: 34px;
+  gap: 6px;
+  font-size: 13px;
+  color: #526260;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 8px;
+}
+.segments button[aria-pressed='true'] {
+  background: white;
+  color: #122f29;
+  box-shadow: 0 1px 4px #0001;
+}
+.pickLine {
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.pickLine .textButton {
+  font-size: 13px;
+  gap: 5px;
+  color: #096e53;
+  min-height: 38px;
+}
+.pickLine .textButton:hover {
+  text-decoration: underline;
+}
+.slots {
+  margin-top: 9px;
+}
+.slots button {
+  border-radius: 11px;
+  padding: 13px 2px;
+}
+.slots button:disabled {
+  color: #697878;
+  background: #f0f2f1;
+  border-color: transparent;
+  opacity: 1;
+}
+.slots button:disabled small {
+  color: #596462;
+}
+.summary {
+  overflow: hidden;
+  padding-top: 0;
+}
+.summary h3 {
+  margin: 0 calc(-1 * clamp(21px, 2vw, 33px)) 14px;
+  padding: 23px clamp(21px, 2vw, 33px);
+  background: #102c29;
+  color: #fff;
+  border: none;
+}
+.summary h3 svg {
+  color: var(--gold);
+}
+.summary .total {
+  margin: 24px 0 6px;
+  position: relative;
+}
+.summary .total:before,
+.summary .total:after {
+  position: absolute;
+  content: '';
+  background: var(--paper);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line);
+  top: -12px;
+}
+.summary .total:before {
+  left: calc(-11px - clamp(21px, 2vw, 33px));
+}
+.summary .total:after {
+  right: calc(-11px - clamp(21px, 2vw, 33px));
+}
+.summary .hint {
+  background: #f1f6f4;
+}
+.summary .total strong {
+  overflow-wrap: anywhere;
+}
+.summary > small {
+  text-align: center;
+}
+.mobileBar {
+  pointer-events: auto;
+}
+.primary svg,
+.dark svg,
+.ghost svg {
+  flex: none;
+}
+.primary:active,
+.ghost:active,
+.dark:active {
+  transform: scale(0.98);
+}
+.eventSection {
+  background: #0b201d;
+}
+.event,
+.empty {
+  background: #142f2b;
+}
+.empty {
+  justify-content: flex-start;
+}
+.empty .outline {
+  margin-left: auto;
+}
+.bigCup {
+  width: 58px;
+  height: 58px;
+  stroke-width: 1.25;
+  color: var(--gold);
+}
+.eventSection h3 {
+  overflow-wrap: anywhere;
+}
+.gallery button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 48%, #041917af);
+}
+.caption,
+.gallery svg {
+  z-index: 1;
+}
+.caption {
+  position: absolute;
+  left: 15px;
+  bottom: 16px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.kids {
+  border-radius: 19px;
+}
+footer {
+  background: #091514;
+}
+.password {
+  position: relative;
+  display: block;
+}
+.password input {
+  padding-right: 50px;
+}
+.password button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 46px;
+  width: 46px;
+  justify-content: center;
+}
+.password svg {
+  width: 19px;
+  color: var(--muted);
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0.7;
+  }
+}
+@media (max-width: 1150px) {
+  .heroCopy p {
+    max-width: 370px;
+  }
+  #booking .sports button {
+    min-height: 88px;
+    gap: 13px;
+  }
+  .sportArt {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+  }
+  .sportArt svg {
+    width: 28px;
+    height: 28px;
+  }
+  .pricing {
+    gap: 13px;
+  }
+  .pricing span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 960px) {
+  .hero h1 {
+    font-size: clamp(67px, 8.2vw, 79px);
+  }
+  .heroWrap {
+    min-height: 505px;
+  }
+  .heroCopy p {
+    max-width: 310px;
+  }
+  .hero.image0 .heroImg {
+    object-position: 65% center;
+  }
+  #booking .sports {
+    margin-bottom: 35px;
+  }
+  #booking .sports button {
+    padding: 12px;
+    gap: 10px;
+  }
+  #booking .sports small {
+    font-size: 12px;
+  }
+  .cardArrow {
+    display: none;
+  }
+  .sports .tick {
+    width: 17px;
+    height: 17px;
+  }
+  .navEnd .dashAccess {
+    display: flex;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    position: relative;
+    top: auto;
+  }
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    z-index: 9;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 12px 5% calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 20px #091d1914;
+  }
+  .mobileBar b {
+    display: block;
+  }
+  .mobileBar button {
+    width: auto;
+  }
+  .summary:has(+ .mobileBar) {
+    padding-bottom: 85px;
+  }
+  .empty {
+    flex-wrap: wrap;
+  }
+  .caption {
+    font-size: 12px;
+    max-width: 62%;
+    text-align: left;
+  }
+}
+@media (max-width: 760px) {
+  #booking .sports button {
+    justify-content: center;
+  }
+  .sports .tick {
+    display: none;
+  }
+  .heroRates {
+    font-size: 15px;
+    gap: 15px;
+  }
+  .heroActions {
+    gap: 10px;
+  }
+  .heroActions a {
+    font-size: 14px;
+  }
+}
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 65px;
+  }
+  .navbar {
+    height: 64px;
+  }
+  .navEnd .dashAccess {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .navEnd .dashAccess svg,
+  .navEnd:has(.dashAccess) .whatsapp {
+    display: none;
+  }
+  .whatsapp {
+    width: 44px;
+    justify-content: center;
+    background: transparent;
+  }
+  .toggle {
+    width: 44px;
+    height: 44px;
+  }
+  .heroWrap {
+    min-height: clamp(496px, 118vw, 555px);
+    padding: 158px 0 80px;
+  }
+  .hero .heroImg,
+  .hero.image0 .heroImg {
+    object-position: 81% 8%;
+    height: 67%;
+  }
+  .hero:after,
+  .hero:not(.image0):after {
+    background:
+      linear-gradient(
+        0deg,
+        #071814 0%,
+        #071814 34%,
+        #071814c9 50%,
+        #07181422 76%,
+        #0718140a 100%
+      ),
+      linear-gradient(90deg, #06171170, transparent 66%);
+  }
+  .hero h1 {
+    font-size: clamp(55px, 14vw, 78px);
+    margin: 12px 0 20px -2px;
+  }
+  .hero h1 em svg {
+    height: 9px;
+    bottom: -9px;
+  }
+  .heroCopy .location {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    gap: 5px;
+  }
+  .heroCopy .location i {
+    margin: 0 4px;
+  }
+  .heroCopy p {
+    max-width: 345px;
+    font-size: 14px;
+  }
+  .heroRates {
+    font-size: 15px;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .heroRates svg {
+    width: 16px;
+    height: 16px;
+  }
+  .heroRates small {
+    font-size: 12px;
+  }
+  .heroActions {
+    margin-top: 19px;
+  }
+  .heroActions a {
+    min-height: 48px;
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  .carousel {
+    top: 15px;
+    bottom: auto;
+    width: 100px;
+    gap: 5px;
+  }
+  .carousel button {
+    height: 44px;
+    width: 44px;
+  }
+  #booking {
+    margin-top: -51px;
+    scroll-margin-top: 10px;
+  }
+  #booking .sports {
+    padding: 5px;
+    gap: 1px;
+    margin-bottom: 28px;
+    border-radius: 15px;
+  }
+  #booking .sports button {
+    padding: 12px 1px;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 95px;
+  }
+  #booking .sports small {
+    font-size: 10px;
+    letter-spacing: -0.025em;
+  }
+  #booking .sports b {
+    font-size: 13px;
+  }
+  .sportArt,
+  .sports button:nth-child(n) .sportArt,
+  #booking .sports button[aria-pressed='true'] .sportArt {
+    background: transparent;
+    width: 33px;
+    height: 31px;
+  }
+  #booking .sports button[aria-pressed='true'] .sportArt {
+    color: var(--gold);
+  }
+  .sportArt svg {
+    width: 31px;
+    height: 31px;
+  }
+  .sectionTitle h2 {
+    font-size: clamp(29px, 7.6vw, 38px);
+  }
+  .sectionTitle h2:before {
+    margin-right: 15px;
+    width: 4px;
+    box-shadow: 6px 0 0 #ffca3075;
+  }
+  .picker {
+    padding: 16px;
+    border-radius: 15px;
+  }
+  .summary {
+    border-radius: 15px;
+  }
+  .dateNav {
+    gap: 5px;
+  }
+  .datePick {
+    font-size: 12px;
+    gap: 5px;
+    min-height: 44px;
+  }
+  .dateNav .icon {
+    width: 34px;
+    height: 38px;
+    border: none;
+  }
+  .dateHead {
+    margin-bottom: 9px;
+  }
+  .picker h3 {
+    font-size: 16px;
+  }
+  .dates {
+    gap: 5px;
+  }
+  .dates button {
+    flex: 1;
+    padding: 10px 0;
+  }
+  .dates strong {
+    font-size: 17px;
+  }
+  .dates small {
+    font-size: 10px;
+  }
+  .options {
+    padding: 17px 0;
+    margin: 0 0 16px;
+  }
+  .options select {
+    padding-left: 8px;
+    padding-right: 5px;
+  }
+  .pricing {
+    gap: 1px;
+  }
+  .pricing span {
+    font-size: 11px;
+    gap: 5px;
+  }
+  #timeGrid h3 small {
+    display: none;
+  }
+  .segments button {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .pickLine {
+    margin-top: 8px;
+  }
+  .pickLine small,
+  .pickLine .textButton {
+    font-size: 11px;
+  }
+  .pickLine .textButton {
+    min-height: 36px;
+  }
+  .slots {
+    margin-top: 6px;
+  }
+  .slots button {
+    font-size: 13px;
+  }
+  .slots button small {
+    font-size: 10.5px;
+  }
+  .mobileBar {
+    gap: 8px;
+  }
+  .mobileBar button {
+    min-height: 48px;
+  }
+  .empty .outline {
+    margin: 0;
+  }
+  .bigCup {
+    width: 36px;
+    height: 36px;
+  }
+  .gallery svg {
+    right: 7px;
+    top: 7px;
+    width: 28px;
+    height: 28px;
+  }
+  .caption {
+    left: 11px;
+    bottom: 10px;
+    max-width: 90%;
+  }
+  .inside {
+    padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 390px) {
+  .wrap {
+    width: 92%;
+  }
+  #booking .sports b {
+    font-size: 12px;
+  }
+  #booking .sports small {
+    font-size: 9.5px;
+  }
+  .heroActions a {
+    font-size: 13px;
+  }
+  .datePick svg,
+  .segments svg {
+    display: none;
+  }
+  .picker {
+    padding: 12px;
+  }
+  .datePick {
+    font-size: 11px;
+  }
+  .dates button small {
+    font-size: 10px;
+  }
+  .pickLine small {
+    font-size: 10px;
+  }
+  .pickLine .textButton {
+    font-size: 10px;
+  }
+  .heroRates {
+    gap: 11px;
+    font-size: 14px;
+  }
+  .heroActions a {
+    gap: 6px;
+  }
+  .summary > small {
+    font-size: 11px;
+  }
+  .step input {
+    width: 40px;
+  }
+}
+.srOnly {
+  position: absolute !important;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.options .childField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.events:has(.event:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.events .event:only-child {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.events .event:only-child:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 0 55%;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 12px,
+    #fece3414 12px 14px
+  );
+  mask-image: linear-gradient(90deg, transparent, #000);
+  z-index: -1;
+}
+.heroRates .srOnly {
+  display: block;
+}
+@media (max-width: 680px) {
+  .options .childField {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .pickLine .textButton {
+    min-height: 40px;
+  }
+  .step button {
+    width: 37px;
+  }
+  .step input {
+    width: 52px;
+  }
+  .carousel {
+    top: 12px;
+  }
+  .modalhead {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 5px 0;
+    z-index: 2;
+  }
+}
+@media (max-width: 355px) {
+  .options .step input {
+    width: 41px;
+  }
+  .dateNav {
+    gap: 1px;
+  }
+  .dateHead {
+    gap: 3px;
+  }
+  .heroActions a {
+    padding: 0 4px;
+  }
+  .heroActions a svg {
+    width: 16px;
+  }
+  .heroActions .primary {
+    gap: 5px;
+  }
+}

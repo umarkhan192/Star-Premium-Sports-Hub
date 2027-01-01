@@ -1,0 +1,38 @@
+/node_modules
+/.next
+/data
+.env*
+*.tsbuildinfo
+*.log
+next-env.d.ts
+/out
+
+.env*
+
+# Private credentials and local data
+.env
+.env.*
+!.env.example
+/data/
+**/staff.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+
+# Build and development files
+/node_modules/
+/.next/
+/out/
+/.netlify/
+*.tsbuildinfo
+/.qa-*/
+/.star-backups/
+
+# Legacy local setup
+/RESET-STAFF.cmd
+/START-LOCAL.cmd
+/supabase-ca.crt.crt

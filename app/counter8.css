@@ -1,0 +1,15 @@
+/* Phase 8A: cashier-only quick actions */
+.counter8{display:grid;gap:12px;margin-bottom:16px;min-width:0}
+.counter8 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border-radius:14px;background:#142d42;color:white;border-left:4px solid #c5a45c}
+.counter8 header small{color:#e1c78e;letter-spacing:.12em;font-size:10px;font-weight:700}
+.counter8 header h3{margin:6px 0;font-size:clamp(22px,3vw,30px);color:white;letter-spacing:-.04em}
+.counter8 header p{margin:0;color:#d4e0e9;font-size:13px}
+.counter8 button{cursor:pointer;min-height:44px;border:1px solid #dce4eb;border-radius:10px;background:white;color:#142d42;padding:12px;display:flex;align-items:center;gap:8px;text-align:left;font:inherit}
+.counter8 header button{font-weight:700;flex-shrink:0}
+.counter8Metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.counter8Metrics button{align-items:flex-start;flex-direction:column;min-width:0;box-shadow:0 2px 8px #142d4208}
+.counter8Metrics span{font-size:12px;color:#526575}.counter8Metrics strong{font-size:26px;line-height:1.1}
+.counter8Actions{display:flex;gap:8px;flex-wrap:wrap}.counter8Actions button{justify-content:space-between;flex:1 1 160px;font-size:13px}
+.counter8 button:hover{border-color:#a78a4d}.counter8 button:focus-visible{outline:3px solid #5485b0;outline-offset:2px}
+@media(max-width:600px){.counter8 header{align-items:stretch;flex-direction:column;padding:15px}.counter8 header button{justify-content:center}.counter8Metrics{grid-template-columns:1fr}.counter8Metrics button{flex-direction:row;align-items:center;justify-content:space-between}.counter8Metrics strong{font-size:22px}}
+@media print{.counter8{display:none!important}}

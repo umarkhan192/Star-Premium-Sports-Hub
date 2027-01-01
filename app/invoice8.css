@@ -1,0 +1,18 @@
+.invoice8 { color:#17202e; background:#fff; border-radius:14px; padding:20px; }
+.invoice8 .invoiceHeading { text-align:center; font-size:11px; font-weight:800; letter-spacing:.12em; color:#77591e; border-bottom:2px solid #c6a15b; padding:10px 0; margin-bottom:12px; }
+.invoice8 .invoiceFormat { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px; }
+.invoice8 .invoiceFormat select { width:auto; max-width:65%; }
+.invoice8 .pair { gap:8px; overflow-wrap:anywhere; }
+.invoice8 .invoiceBalance { background:#f5f1e7; padding:12px; border-radius:8px; }
+.invoice8 .actions { flex-wrap:wrap; }
+@media print {
+ .invoice8 { box-sizing:border-box; color:#000!important; background:#fff!important; box-shadow:none!important; margin:0 auto!important; }
+ .invoice8[data-format='58'] { width:54mm!important; max-width:54mm!important; }
+ .invoice8[data-format='80'] { width:76mm!important; max-width:76mm!important; }
+ .invoice8[data-format='a4'] { max-width:186mm!important; }
+ .invoice8[data-format='58'] .pair,.invoice8[data-format='80'] .pair { font-size:10px!important; }
+ .invoice8[data-format='58'] h3,.invoice8[data-format='80'] h3 { font-size:12px!important; }
+ .invoice8 .pair { break-inside:avoid; }
+ .invoice8 .invoiceBalance { border:1px solid #888; }
+ .invoice8 .invoiceHeading { color:#000; border-color:#000; }
+}
