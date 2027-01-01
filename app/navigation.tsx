@@ -493,7 +493,7 @@ export function VenueFooter({
               target="_blank"
               rel="noreferrer"
             >
-              Built by Umar <ArrowUpRight size={14} />
+              Designed &amp; Developed by <strong style={{ fontWeight: 800 }}>Umar Khan</strong> <ArrowUpRight size={14} />
             </a>
             <a
               href="https://wa.me/923235263675"
@@ -501,7 +501,7 @@ export function VenueFooter({
               rel="noreferrer"
               aria-label="Website enquiries on WhatsApp, 0323 5263675"
             >
-              Website enquiries
+              Hire me · Website &amp; software enquiries <ArrowUpRight size={14} />
             </a>
           </div>
           <a className="venueTop" href="#home" aria-label="Back to top">
