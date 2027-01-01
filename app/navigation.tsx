@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  ArrowUp,
   ArrowUpRight,
   CalendarDays,
   ChevronDown,
@@ -10,6 +11,7 @@ import {
   Images,
   LayoutDashboard,
   LogIn,
+  Mail,
   MapPin,
   Menu,
   Phone,
@@ -19,7 +21,7 @@ import {
   UserRoundPlus,
   X,
 } from 'lucide-react'
-import { chat, contact, map, venue } from '../lib/info'
+import { address, chat, contact, email, map, venue } from '../lib/info'
 import { activities, money, type View, type Config } from '../lib/model'
 import { Logo, Whats } from './shared'
 export const navigation = [
@@ -426,5 +428,87 @@ export function SiteNav({
         </div>
       )}
     </>
+  )
+}
+
+export function VenueFooter({
+  staff,
+  demo,
+  onTour,
+  onStaff,
+}: {
+  staff: boolean
+  demo: boolean
+  onTour: () => void
+  onStaff: () => void
+}) {
+  return (
+    <footer id="contact">
+      <div className="wrap">
+        <div className="venueContacts">
+          <div className="venueMark">
+            <a href="#home" aria-label={venue + ' home'}>
+              <Logo />
+            </a>
+            <span className="venueHours">Open 24/7</span>
+          </div>
+          <a
+            className="venueLocation"
+            href={map}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={'Get directions to ' + address}
+          >
+            <MapPin size={19} />
+            <span>
+              <b>
+                Canal Road, Samundri <ArrowUpRight size={15} />
+              </b>
+              <small>Near Sakhi Shabaz Garden</small>
+            </span>
+          </a>
+          <a className="venueCall" href="tel:+923356260533">
+            <Phone size={17} />
+            {contact}
+          </a>
+          <a className="venueMail" href={'mailto:' + email}>
+            <Mail size={17} />
+            {email}
+          </a>
+          <a className="venueChat" href={chat} target="_blank" rel="noreferrer">
+            <Whats /> WhatsApp
+          </a>
+        </div>
+        <div className="venueLinks">
+          <div role="navigation" aria-label="Help and staff">
+            <button onClick={onTour}>Website tour</button>
+            {!demo && <a href="/staff-demo">Staff demo</a>}
+            <button onClick={onStaff}>
+              {staff ? 'Dashboard' : 'Staff login'}
+            </button>
+          </div>
+          <div className="venueCredit">
+            <a
+              href="https://umar-portfolio-liart.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Built by Umar <ArrowUpRight size={14} />
+            </a>
+            <a
+              href="https://wa.me/923235263675"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Website enquiries on WhatsApp, 0323 5263675"
+            >
+              Website enquiries
+            </a>
+          </div>
+          <a className="venueTop" href="#home" aria-label="Back to top">
+            <ArrowUp size={18} />
+          </a>
+        </div>
+      </div>
+    </footer>
   )
 }

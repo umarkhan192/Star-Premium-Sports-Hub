@@ -11,9 +11,6 @@ import {
   Moon,
   MapPin,
   Trophy,
-  Mail,
-  Phone,
-  LogIn,
   RefreshCw,
   Ticket,
   Plus,
@@ -48,12 +45,12 @@ import {
   type Call,
   type FormDataMap,
 } from '../lib/model'
-import { address, email, chat, contact, map, venue, photo } from '../lib/info'
-import { Whats, Logo, Modal, Method, Slip, EventLine } from './shared'
+import { chat, map, photo } from '../lib/info'
+import { Whats, Modal, Method, Slip, EventLine } from './shared'
 import Staff from './staff'
 import { VisitorTour, BookingChoice, tourKey } from './welcome'
 import { OpeningStrip, TeamPlan } from './matchTools'
-import { SiteNav, Sport, navigation } from './navigation'
+import { SiteNav, Sport, VenueFooter, navigation } from './navigation'
 import { MemberForm, MemberPage } from './membership'
 import { Images, CalendarCheck, CheckCircle2 } from 'lucide-react'
 const api: Call = async (f) => {
@@ -1146,67 +1143,12 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
           </div>
         </section>
       </main>
-      <footer id="contact">
-        <div className="wrap">
-          <div className="footTop">
-            <div>
-              <Logo />
-              <p>
-                Indoor cricket in Samundri
-                <br />
-                Open 24 hours, every day
-              </p>
-            </div>
-            <div>
-              <h3>Contact the hub</h3>
-              <a href={chat}>
-                <Whats />
-                WhatsApp · {contact}
-              </a>
-              <a href="tel:+923356260533">
-                <Phone />
-                Call the venue
-              </a>
-              <a href={'mailto:' + email}>
-                <Mail />
-                {email}
-              </a>
-            </div>
-            <div>
-              <h3>Visit us</h3>
-              <p>{address}</p>
-              <a
-                className="textButton"
-                href={map}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Find on Google Maps <ArrowUpRight />
-              </a>
-            </div>
-            <div>
-              <h3>Help &amp; staff</h3>
-              <button className="textButton" onClick={()=>open('tour')}>Website tour <ArrowRight /></button>
-              {!demo && <a href="/staff-demo">Staff demo <ArrowUpRight /></a>}
-              <button className="textButton" onClick={openStaff}>
-                {staff ? 'Dashboard' : 'Staff login'}
-                <LogIn />
-              </button>
-            </div>
-          </div>
-          <div className="footBottom">
-            <span>
-              For a professional website,{' '}
-              <a href="https://wa.me/923235263675">
-                contact Umer · 0323 5263675
-              </a>{' '}
-              &nbsp;·&nbsp;{' '}
-              <a href="https://umar-portfolio-liart.vercel.app">Portfolio ↗</a>
-            </span>
-            <b>Made by Umar</b>
-          </div>
-        </div>
-      </footer>
+      <VenueFooter
+        staff={staff}
+        demo={demo}
+        onTour={() => open('tour')}
+        onStaff={openStaff}
+      />
       {screen === 'tour' && (
         <VisitorTour member={!!member || staff} finish={(action)=>{
           if(action==='register'&&!staff){

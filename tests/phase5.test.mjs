@@ -87,3 +87,28 @@ test('Both activity lists reflect changed owner rates for the ground and kids', 
   ])
     assert.equal(html.split(text).length, 3)
 })
+
+test('Footer keeps directions, venue contacts, training and account actions separate', () => {
+  const footer = (props = {}) =>
+    renderToStaticMarkup(createElement(navModule.exports.VenueFooter, props))
+  const guest = footer()
+  for (const label of [
+    'id="contact"',
+    'https://www.google.com/maps/',
+    'tel:+923356260533',
+    'mailto:starpremiumindoor@gmail.com',
+    'https://wa.me/923356260533',
+    'href="#home"',
+    'Back to top',
+    'Website tour',
+    'Staff login',
+    'href="/staff-demo"',
+    'Website enquiries',
+    'https://umar-portfolio-liart.vercel.app',
+  ])
+    assert.ok(guest.includes(label), label)
+  const staff = footer({ staff: true })
+  assert.match(staff, /Dashboard/)
+  assert.doesNotMatch(staff, /Staff login/)
+  assert.doesNotMatch(footer({ demo: true }), /href="\/staff-demo"/)
+})

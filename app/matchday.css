@@ -6,7 +6,8 @@
   --wash: #f1f6ff;
   --line: #dbe3ef;
   --quiet: #485e77;
-  --bar-height: 82px;
+  --bar-inset: max(14px, env(safe-area-inset-top, 0px));
+  --bar-height: calc(72px + var(--bar-inset));
   --safe: env(safe-area-inset-bottom, 0px);
   --dock: 0px;
 }
@@ -43,19 +44,13 @@ body {
   width: min(89%, 1320px);
 }
 .mast {
-  top: 0;
-  background: white;
   position: sticky;
+  top: 0;
   z-index: 25;
-  transition:
-    box-shadow 0.24s,
-    background-color 0.24s;
-  border-color: #e2e9f3;
-}
-.mast.elevated {
-  box-shadow: 0 5px 20px #142f5310;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(15px);
+  padding-top: var(--bar-inset);
+  border: 0;
+  background: transparent;
+  pointer-events: none;
 }
 .mastRow,
 .siteLinks,
@@ -75,7 +70,8 @@ body {
   align-items: center;
 }
 .mastRow {
-  height: var(--bar-height);
+  height: calc(var(--bar-height) - var(--bar-inset));
+  pointer-events: auto;
   justify-content: space-between;
   gap: 22px;
 }
@@ -215,7 +211,9 @@ body {
 }
 .navPanel {
   position: absolute;
-  top: calc(100% - 7px);
+  top: calc(100% + 9px);
+  max-height: calc(100dvh - var(--bar-height) - 22px);
+  overflow-y: auto;
   background: #fff;
   z-index: 1;
   padding: 8px;
@@ -762,19 +760,6 @@ dialog.menuSheet {
 #contact {
   padding-bottom: var(--dock);
 }
-#contact .footTop a,
-#contact .footTop button {
-  min-height: 36px;
-  margin: 3px 0;
-}
-#contact .footTop a:hover,
-#contact .footTop button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#contact .footBottom {
-  color: #4b647f;
-}
 dialog:not(.workspace):not(.menuSheet) {
   border-radius: 18px;
 }
@@ -826,7 +811,8 @@ dialog:not(.workspace) :is(input, select, textarea) {
 }
 @media (max-width: 1020px) {
   :root {
-    --bar-height: 68px;
+    --bar-inset: max(10px, env(safe-area-inset-top, 0px));
+    --bar-height: calc(64px + var(--bar-inset));
     --dock: calc(65px + var(--safe));
   }
   .mastTools {
@@ -1043,7 +1029,7 @@ dialog:not(.workspace) :is(input, select, textarea) {
 }
 @media (max-width: 760px) {
   :root {
-    --bar-height: 64px;
+    --bar-height: calc(60px + var(--bar-inset));
   }
   .wrap {
     width: 91%;
@@ -1387,13 +1373,6 @@ dialog:not(.workspace) :is(input, select, textarea) {
     width: 100%;
     min-height: 48px;
   }
-  #contact .footTop a,
-  #contact .footTop button {
-    min-height: 42px;
-  }
-  #contact .footBottom {
-    padding-bottom: 26px;
-  }
 }
 @media (max-width: 397px) {
   .matchLead p {
@@ -1496,7 +1475,8 @@ dialog:not(.workspace) :is(input, select, textarea) {
 }
 @media (max-height: 520px) and (max-width: 1020px) and (orientation: landscape) {
   :root {
-    --bar-height: 54px;
+    --bar-inset: max(4px, env(safe-area-inset-top, 0px));
+    --bar-height: calc(50px + var(--bar-inset));
     --dock: calc(48px + var(--safe));
   }
   .mast .brand img {

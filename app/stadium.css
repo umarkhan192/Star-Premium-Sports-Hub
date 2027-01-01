@@ -15,23 +15,143 @@
     outline: 3px solid #2375fa;
     outline-offset: 3px;
   }
-  .mast {
-    border-color: #dce4f0;
+  .mast .mastRow {
+    width: min(calc(89% + 40px), 1360px);
+    padding-inline: 20px 14px;
+    border: 1px solid #ffffff38;
+    border-radius: 19px;
+    color: white;
+    background: #102444;
+    box-shadow:
+      inset 0 1px #ffffff14,
+      0 8px 26px #00102c1a;
   }
-  .mast .headerBook {
-    box-shadow: 0 4px 12px #164abc23;
+  .mast.elevated .mastRow {
+    box-shadow:
+      inset 0 1px #ffffff14,
+      0 8px 24px #07193429;
   }
-  .mast .brand {
-    letter-spacing: -0.04em;
+  @supports (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .mast .mastRow {
+      background:
+        linear-gradient(112deg, #e4f2ff29, #bad5ff0c 48%, #d4ebff1f),
+        rgb(5 20 44 / 52%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      backdrop-filter: blur(22px) saturate(155%);
+    }
+    .mast.elevated .mastRow {
+      background-color: rgb(5 20 44 / 85%);
+    }
+    .hubDock,
+    .drawerHead {
+      background: rgb(252 254 255 / 86%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .mast .mastRow,
+    .mast.elevated .mastRow,
+    .hubDock,
+    .drawerHead {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: #fff;
+    }
+    .mast .mastRow,
+    .mast.elevated .mastRow {
+      background: #102444;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mastRow {
+      transition:
+        background-color 200ms ease,
+        box-shadow 200ms ease;
+    }
   }
   .mast .brand small {
-    color: #2151bd;
+    color: var(--floodlight);
   }
   .mast .siteLinks > a,
-  .mast .siteLinks .popHost > button {
+  .mast .siteLinks .popHost > button,
+  .mast .accountPicker,
+  .mast .signedIn {
     font-weight: 700;
+    color: #f3f7ff;
   }
+  .mast .siteLinks > a:is([aria-current], :hover),
+  .mast
+    .siteLinks
+    .popHost
+    > button:is([aria-current], [aria-expanded='true'], :hover),
+  .mast
+    .mastTools
+    :is(.accountPicker, .signedIn):is(:hover, [aria-expanded='true']) {
+    color: var(--floodlight);
+  }
+  .mast .siteLinks [aria-current]:after {
+    background: var(--floodlight);
+    bottom: 12px;
+    border-radius: 5px;
+    height: 2px;
+  }
+  .mast .headerBook {
+    color: var(--night);
+    background: var(--floodlight);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px #ffffff75,
+      0 3px 10px #00000012;
+    font-weight: 800;
+  }
+  .mast .headerBook:hover {
+    background: #ffdc7a;
+  }
+  .mast :is(.drawerOpen, .headContact) {
+    color: white;
+    border: 1px solid #ffffff21;
+    background: #ffffff10;
+    border-radius: 12px;
+  }
+  .mast .headContact {
+    color: #7df1be;
+  }
+  .mast :is(.headContact, .drawerOpen):is(:hover, :active) {
+    background: #ffffff27;
+  }
+  .mast :focus-visible,
+  #contact :focus-visible {
+    outline-color: #ffdf80;
+  }
+  .mast .navPanel :focus-visible,
+  .mast .headerBook:focus-visible {
+    outline-color: #72b8ff;
+  }
+  @media (max-width: 1190px) {
+    .mast .mastRow {
+      width: 96%;
+      padding-inline: 16px 12px;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    .mast .mastRow {
+      width: calc(100% - 20px);
+      padding-inline: max(10px, env(safe-area-inset-left))
+        max(7px, env(safe-area-inset-right));
+      border-radius: 16px;
+    }
+    .mast .mastTools {
+      gap: 7px;
+    }
+  }
+  /* Keep the photo behind the glass and the heading below it. */
   #home {
+    margin-top: calc(-1 * var(--bar-height));
+    padding-top: var(--bar-height);
     background: var(--night);
     color: white;
     overflow: hidden;
@@ -491,21 +611,247 @@
     text-shadow: 0 1px 6px #000;
   }
   #contact {
-    background: #091b35;
+    background: var(--night);
     border: 0;
-    color: #fff;
+    color: #f6f9ff;
+    font-size: 14px;
   }
-  #contact :is(h3, .brand, .footBottom b) {
-    color: white;
+  #contact :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 650;
   }
-  #contact :is(a, p, .footBottom, button) {
-    color: #d3e0f5;
-  }
-  #contact .footBottom {
-    border-color: #33455f;
-  }
-  #contact :is(a:hover, button:hover, .brand small, .textButton, svg) {
+  #contact :is(a, button):hover {
     color: var(--floodlight);
+  }
+  .venueContacts {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    grid-template-areas:
+      'brand location phone chat'
+      'brand location mail chat';
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 16px;
+    padding: 34px 0;
+  }
+  .venueMark {
+    grid-area: brand;
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+  }
+  #contact .brand {
+    color: white;
+    font-size: 18px;
+    gap: 10px;
+  }
+  #contact .brand img {
+    width: 44px;
+    height: 44px;
+  }
+  #contact .brand small {
+    color: var(--floodlight);
+    font-size: 10px;
+    letter-spacing: 0.21em;
+    margin-top: 3px;
+  }
+  .venueHours {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c4d3eb;
+    font-weight: 600;
+    font-size: 12px;
+    margin-left: 55px;
+  }
+  .venueHours::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #56e6ac;
+    box-shadow: 0 0 0 3px #42e4a516;
+  }
+  #contact .venueLocation {
+    grid-area: location;
+    align-items: flex-start;
+    padding-block: 6px;
+  }
+  .venueLocation b {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+  }
+  .venueLocation small {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #bdcde3;
+    margin-top: 7px;
+  }
+  .venueCall {
+    grid-area: phone;
+  }
+  .venueMail {
+    grid-area: mail;
+  }
+  .venueCall,
+  .venueMail {
+    min-height: 32px;
+    justify-self: start;
+    font-variant-numeric: tabular-nums;
+  }
+  .venueLocation > svg,
+  .venueCall svg,
+  .venueMail svg {
+    color: #b2c6e4;
+    width: 19px;
+  }
+  .venueLocation > svg {
+    margin-top: 2px;
+  }
+  #contact .venueChat {
+    grid-area: chat;
+    justify-self: end;
+    min-height: 44px;
+    padding-inline: 17px;
+    border-radius: 12px;
+    border: 1px solid #ffffff45;
+  }
+  .venueChat svg {
+    color: #7ce8bd;
+  }
+  #contact .venueChat:hover,
+  #contact .venueTop:hover {
+    background: #ffffff0e;
+    color: white;
+    border-color: #ffffff95;
+  }
+  .venueLinks,
+  .venueLinks > div {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .venueLinks {
+    border-top: 1px solid #ffffff24;
+    color: #d0dcef;
+    font-size: 13px;
+    padding: 14px 0 16px;
+  }
+  .venueLinks :is(a, button) {
+    min-height: 40px;
+  }
+  .venueLinks .venueCredit {
+    margin-left: auto;
+    font-size: 12px;
+    color: #adbfdb;
+    gap: 14px;
+  }
+  #contact .venueCredit a {
+    font-weight: 550;
+    gap: 3px;
+  }
+  .venueCredit a + a:before {
+    content: '';
+    height: 12px;
+    width: 1px;
+    margin-right: 11px;
+    background: #ffffff36;
+  }
+  .venueTop {
+    border-radius: 50%;
+    width: 40px;
+    justify-content: center;
+    border: 1px solid #ffffff38;
+  }
+  @media (max-width: 965px) {
+    .venueContacts {
+      grid-template-columns: auto auto auto;
+      grid-template-areas:
+        'brand location chat'
+        'brand phone mail';
+      gap: 10px 18px;
+      padding: 22px 0;
+    }
+    .venueMark {
+      align-self: start;
+    }
+    .venueMail {
+      justify-self: end;
+    }
+  }
+  @media (max-width: 760px) {
+    .venueContacts {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'brand brand'
+        'location location'
+        'phone chat'
+        'mail mail';
+      padding: 24px 0 14px;
+      gap: 0 6px;
+    }
+    .venueMark {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    #contact .brand {
+      font-size: 16px;
+      gap: 8px;
+    }
+    #contact .brand small {
+      font-size: 9px;
+    }
+    #contact .brand img {
+      width: 40px;
+      height: 40px;
+    }
+    .venueHours {
+      margin: 0;
+    }
+    .venueMail {
+      justify-self: start;
+    }
+    .venueLocation small {
+      margin-top: 1px;
+    }
+    #contact .venueChat {
+      border: 0;
+      padding: 0 3px;
+      gap: 6px;
+    }
+    .venueLinks {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 7px 0 16px;
+      gap: 0 8px;
+      align-items: center;
+    }
+    .venueLinks > div:first-child {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .venueLinks .venueCredit {
+      margin: 0;
+      gap: 10px;
+      font-size: 11px;
+    }
+    .venueCredit a + a:before {
+      margin-right: 7px;
+    }
+    #contact :is(.venueMail, .venueCall, .venueLinks a, .venueLinks button) {
+      min-height: 44px;
+    }
+    .venueTop {
+      width: 44px;
+    }
   }
   @media (max-width: 1150px) {
     .startChoices {
@@ -583,6 +929,7 @@
       padding: 22px 0 23px;
     }
     #home .matchLead {
+      text-shadow: 0 2px 10px #02102d80;
       margin-bottom: 0;
       pointer-events: none;
     }
@@ -603,7 +950,8 @@
       left: 0;
       width: 100%;
       height: calc(
-        clamp(158px, 43vw, 260px) + clamp(136px, 25vw + 56px, 209px)
+        var(--bar-height) + clamp(158px, 43vw, 260px) +
+          clamp(136px, 25vw + 56px, 209px)
       );
     }
     #home .matchEnlarge img {
@@ -614,8 +962,9 @@
         linear-gradient(
           180deg,
           rgba(6, 20, 43, 0.92),
-          #0719347d 31%,
-          #08193200 60%,
+          #071934bb 31%,
+          #08193275 48%,
+          #08193200 64%,
           #08193259 80%,
           var(--night)
         ),
