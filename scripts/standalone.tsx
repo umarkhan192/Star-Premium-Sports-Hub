@@ -123,6 +123,7 @@ const demoCall: Call = async (f) => {
   try {
     const raw = localStorage.getItem(storage)
     if (raw) data = JSON.parse(raw)
+    else localStorage.setItem(storage, JSON.stringify(data))
   } catch {}
   if (f.action === 'demoMember') {
     role = 'guest'

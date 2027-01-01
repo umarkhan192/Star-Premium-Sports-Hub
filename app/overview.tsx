@@ -239,8 +239,15 @@ function Ground({ v, day, go, book }: OverviewProps & { day: number }) {
         <span>reserved</span>
         <small>{left} hrs available</small>
       </div>
-      <div className="occupancyTrack" role="progressbar" aria-label="Reserved hours" aria-valuemin={0} aria-valuemax={24} aria-valuenow={occupied}>
-        <i style={{ width: `${occupied / 24 * 100}%` }} />
+      <div
+        className="occupancyTrack"
+        role="progressbar"
+        aria-label="Reserved hours"
+        aria-valuemin={0}
+        aria-valuemax={24}
+        aria-valuenow={occupied}
+      >
+        <i style={{ width: `${(occupied / 24) * 100}%` }} />
       </div>
       <div className="hourBoard">
         {timeline.map(({ t, booking: b, event: g }) => {
@@ -295,7 +302,8 @@ function Ground({ v, day, go, book }: OverviewProps & { day: number }) {
 export default function Overview(props: OverviewProps) {
   const { v, go } = props
   const [reportDay, setReportDay] = useState(today)
-  const d = midnight(today()), report = midnight(reportDay),
+  const d = midnight(today()),
+    report = midnight(reportDay),
     stats = summary(v, report, report + 24)
   const pending = v.bookings
     .filter((b) => b.status === 'Pending')
@@ -315,14 +323,14 @@ export default function Overview(props: OverviewProps) {
       value: money(stats.net),
       hint: 'Received less refunds',
       icon: Wallet,
-      click: () => go('Accounts'),
+      click: () => go('Accounts', reportDay),
     },
     {
       title: 'Sales',
       value: money(stats.sales),
       hint: completed + ' completed visit' + (completed === 1 ? '' : 's'),
       icon: Banknote,
-      click: () => go('Accounts'),
+      click: () => go('Accounts', reportDay),
     },
     {
       title: 'Bookings',
@@ -343,13 +351,73 @@ export default function Overview(props: OverviewProps) {
     <div className="ownerOverview">
       <section className="ownerHero">
         <div>
-          <span className="eyebrow">Star Premium · Operations</span>
-          <h3>Your venue, at a glance.</h3>
-          <p>{stamp(d)} · {pending.length} requests awaiting approval · {upcoming.length} active or upcoming confirmed visits</p>
+          <span className="eyebrow">
+            {upcoming[0] && upcoming[0].start <= timeNow()
+              ? 'In progress'
+              : 'Next confirmed session'}
+          </span>
+          <h3>
+            {upcoming.length
+              ? activities[upcoming[0].a] +
+                ' · ' +
+                range(upcoming[0].start, upcoming[0].duration)
+              : 'No upcoming sessions'}
+          </h3>
+          <p>
+            {upcoming.length
+              ? stamp(upcoming[0].start, true) + ' · ' + upcoming[0].id
+              : 'Confirmed bookings will appear here.'}
+          </p>
         </div>
-
+        <button
+          className="heroAction"
+          onClick={() =>
+            go(
+              'Bookings',
+              '',
+              upcoming.length ? '' : 'Pending',
+              upcoming[0]?.id,
+            )
+          }
+        >
+          {upcoming.length ? 'Open booking' : 'Review requests'}{' '}
+          <ArrowUpRight size={17} />
+        </button>
       </section>
-      <label>Reporting date <input type="date" value={reportDay} onChange={e => setReportDay(e.target.value || today())} /></label>
+      <div className="reportTools">
+        <h3>Daily figures</h3>
+        <div>
+          <button
+            disabled={reportDay <= '1900-01-01'}
+            aria-label="Previous reporting day"
+            onClick={() => setReportDay(date(report - 24))}
+          >
+            <ChevronLeft size={17} />
+          </button>
+          <input
+            type="date"
+            aria-label="Reporting date"
+            value={reportDay}
+            min="1900-01-01"
+            max="9999-12-31"
+            onChange={(e) =>
+              setReportDay(
+                e.target.validity.valid && e.target.value
+                  ? e.target.value
+                  : today(),
+              )
+            }
+          />
+          <button
+            disabled={reportDay >= '9999-12-31'}
+            aria-label="Next reporting day"
+            onClick={() => setReportDay(date(report + 24))}
+          >
+            <ChevronRight size={17} />
+          </button>
+          <button onClick={() => setReportDay(today())}>Today</button>
+        </div>
+      </div>
       <div className="numbers">
         {metrics.map(({ title, value, hint, icon: Icon, click }) => (
           <button key={title} onClick={click}>

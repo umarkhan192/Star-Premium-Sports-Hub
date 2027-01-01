@@ -1,0 +1,1162 @@
+/* Star Premium • match day */
+:root {
+  --ink: #0c2040;
+  --club: #154fcc;
+  --deep: #0c3a9b;
+  --floodlight: #ffcf48;
+  --night: #081932;
+  --line: #d6dfed;
+}
+@media screen {
+  body {
+    background: #f5f8fc;
+  }
+  :is(button, a, select, input, summary):focus-visible {
+    outline: 3px solid #2375fa;
+    outline-offset: 3px;
+  }
+  .mast {
+    border-color: #dce4f0;
+  }
+  .mast .headerBook {
+    box-shadow: 0 4px 12px #164abc23;
+  }
+  .mast .brand {
+    letter-spacing: -0.04em;
+  }
+  .mast .brand small {
+    color: #2151bd;
+  }
+  .mast .siteLinks > a,
+  .mast .siteLinks .popHost > button {
+    font-weight: 700;
+  }
+  #home {
+    background: var(--night);
+    color: white;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    border: 0;
+  }
+  .matchIntro.wrap {
+    position: static;
+    grid-template-columns: 52% 48%;
+    min-height: clamp(490px, 38vw, 628px);
+    padding: clamp(42px, 3.5vw, 65px) 0;
+  }
+  #home .matchPhoto {
+    position: absolute;
+    inset: 0 0 0 auto;
+    grid-area: auto;
+    width: min(70%, 1330px);
+    height: 100%;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--night);
+  }
+  #home .matchEnlarge {
+    background: var(--night);
+  }
+  #home .matchEnlarge img {
+    object-position: 50% 51%;
+  }
+  #home .matchEnlarge:after {
+    background:
+      linear-gradient(
+        90deg,
+        var(--night) 0%,
+        rgba(8, 25, 50, 0.92) 9%,
+        rgba(8, 25, 50, 0.55) 25%,
+        rgba(8, 25, 50, 0.05) 53%
+      ),
+      linear-gradient(
+        0deg,
+        #041128e8,
+        transparent 33%,
+        transparent 80%,
+        #07204424
+      );
+  }
+  #home .matchPhoto figcaption {
+    inset: auto max(5.5vw, calc((100vw - 1320px) / 2)) 30px auto;
+    gap: 24px;
+  }
+  #home .matchSource {
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 0 1px 4px #000;
+  }
+  #home .matchControls {
+    gap: 9px;
+  }
+  #home .matchControls button {
+    width: 44px;
+    height: 44px;
+    background: #0a193e73;
+    color: #fff;
+    border: 1px solid #ffffff88;
+    backdrop-filter: blur(8px);
+  }
+  #home .matchControls button:hover {
+    background: #fff;
+    color: var(--night);
+  }
+  #home .matchControls span {
+    display: block;
+    font-size: 13px;
+    color: #dae4f7;
+    letter-spacing: 0.04em;
+    margin-right: 8px;
+  }
+  #home .matchControls strong {
+    color: white;
+  }
+  #home .frameMarks {
+    display: none;
+  }
+  #home .openNow {
+    color: #e4eefa;
+    font-size: 14px;
+  }
+  #home .openNow span {
+    color: #b9fbe3;
+  }
+  #home .openNow span:before {
+    background: #47ebb0;
+    box-shadow: 0 0 0 4px #36efb123;
+  }
+  #home .openNow i {
+    background: #ffffff4a;
+  }
+  #home .openNow a:hover {
+    color: var(--floodlight);
+  }
+  #venueTitle {
+    font:
+      italic 800 clamp(68px, 6.8vw, 112px) / 0.93 Barlow,
+      Impact,
+      sans-serif;
+    letter-spacing: -0.018em;
+    word-spacing: 0.005em;
+    text-transform: uppercase;
+    color: white;
+    margin: 22px 0 17px -0.025em;
+    text-wrap: nowrap;
+  }
+  #venueTitle em {
+    color: var(--floodlight);
+    font-style: italic;
+  }
+  #home .matchLead p {
+    color: #e1eafa;
+    font-size: clamp(15px, 1.18vw, 19px);
+    line-height: 1.5;
+  }
+  #home .matchDetails {
+    margin-top: 24px;
+  }
+  #home .matchRates {
+    margin-bottom: 24px;
+  }
+  #home .matchRates button {
+    color: white;
+  }
+  #home .matchRates button:hover b {
+    color: var(--floodlight);
+  }
+  #home .matchRates button + button {
+    border-color: #ffffff40;
+  }
+  #home .matchRates small {
+    color: #cfdaef;
+  }
+  #home .matchRates span svg {
+    color: #ffcf48;
+  }
+  #home .matchRates button + button svg {
+    color: #a4c7ff;
+  }
+  #home .matchActions a:first-child {
+    background: var(--floodlight);
+    color: #081932;
+    font-weight: 800;
+    gap: 32px;
+  }
+  #home .matchActions a:first-child:hover {
+    background: #ffe082;
+  }
+  #home .matchActions a:last-child {
+    color: #fff;
+    background: #ffffff09;
+    border-color: #ffffff73;
+  }
+  #home .matchActions a:last-child:hover {
+    background: #ffffff1f;
+  }
+  #home .matchActions a:last-child svg {
+    color: #67ebb2;
+  }
+  #home :focus-visible {
+    outline-color: var(--floodlight);
+  }
+  #home .quickOpen {
+    font-size: 13px;
+    min-height: 24px;
+    color: #e1eafa;
+  }
+  #home .quickOpen button,
+  #home .quickOpen svg {
+    color: #ffda74;
+  }
+  .kickoff {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 5px 18px #12396a06;
+  }
+  .kickoff .wrap,
+  .firstUp,
+  .kickoff a,
+  .startChoices button span {
+    display: flex;
+    align-items: center;
+  }
+  .kickoff .wrap {
+    gap: clamp(20px, 3vw, 54px);
+    padding: 20px 0;
+  }
+  .firstUp {
+    gap: 14px;
+  }
+  .firstUp svg {
+    color: var(--club);
+  }
+  .firstUp h2 {
+    font:
+      800 18px/1.35 Jakarta,
+      sans-serif;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin: 0;
+    text-transform: none;
+  }
+  .firstUp span {
+    font-size: 13px;
+    color: #49617f;
+  }
+  .startChoices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    flex: 1;
+  }
+  .startChoices button {
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 14px;
+    position: relative;
+    line-height: 1.55;
+    transition:
+      border-color 0.17s,
+      background 0.17s;
+  }
+  .startChoices button span {
+    font-size: 13px;
+    gap: 7px;
+    font-weight: 650;
+    color: #405576;
+  }
+  .startChoices button span svg {
+    color: #2458b6;
+  }
+  .startChoices strong {
+    font-size: 16px;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  .startChoices button > svg {
+    position: absolute;
+    right: 10px;
+    bottom: 14px;
+    color: #486283;
+  }
+  .startChoices button:hover {
+    border-color: var(--club);
+    background: #f3f7ff;
+  }
+  .kickoff a {
+    gap: 7px;
+    color: var(--club);
+    font-weight: 750;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  #booking {
+    padding-top: clamp(32px, 3.2vw, 56px);
+  }
+  #booking .sectionTitle h2,
+  #events h2,
+  #gallery h2 {
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+  #booking .sports {
+    background: #e6edf7;
+    border-color: #dfe7f3;
+  }
+  #booking .sports button[aria-pressed='true'] {
+    color: white;
+    background: var(--club);
+    border-color: var(--club);
+    box-shadow: 0 3px 8px #1244aa24;
+  }
+  #booking .sports button[aria-pressed='true'] :is(b, svg, .sportArt) {
+    color: white;
+  }
+  #booking .picker,
+  #booking .summary {
+    box-shadow: 0 6px 20px #142f5306;
+    background: white;
+  }
+  #booking .summary {
+    overflow: clip;
+  }
+  .dayCount {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #09714e;
+    font-weight: 700;
+  }
+  #booking .dates button {
+    padding: 9px 1px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  #booking .dates button strong {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  #booking .dates button small {
+    font-weight: 650;
+    color: #475b76;
+  }
+  #booking .dates button[aria-pressed='true'],
+  #booking .slots button[aria-pressed='true'] {
+    background: var(--club);
+    color: white;
+    border-color: var(--club);
+  }
+  #booking .dates [aria-pressed='true'] :is(.dayCount, small),
+  #booking .slots [aria-pressed='true'] small {
+    color: white;
+  }
+  #booking .slots button {
+    font-weight: 750;
+    min-height: 68px;
+  }
+  #booking .slots small {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  #booking .slots button:disabled {
+    background: #f1f3f7;
+    border-color: #e4e9ef;
+    opacity: 1;
+    color: #637086;
+  }
+  #booking .slots button:disabled small {
+    color: #54627a;
+  }
+  .slotOptions,
+  .slotOptions button,
+  .teamPlan :is(summary, .splitRow, a, button) {
+    display: flex;
+    align-items: center;
+  }
+  .slotOptions {
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    font-size: 13px;
+    min-height: 38px;
+    font-weight: 650;
+    color: #435a77;
+  }
+  .slotOptions button {
+    gap: 7px;
+    min-height: 40px;
+    font-weight: 700;
+  }
+  .slotOptions i {
+    width: 32px;
+    height: 19px;
+    border-radius: 20px;
+    background: #64748a;
+    padding: 3px;
+  }
+  .slotOptions i:before {
+    content: '';
+    display: block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: white;
+  }
+  .slotOptions [aria-pressed='true'] i {
+    background: var(--club);
+  }
+  .slotOptions [aria-pressed='true'] i:before {
+    transform: translateX(13px);
+  }
+  .teamPlan {
+    margin: 14px 0 2px;
+    border: 1px solid #d2dff5;
+    border-radius: 10px;
+    background: #f6f9ff;
+    color: var(--ink);
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .teamPlan summary {
+    min-height: 46px;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 750;
+    color: var(--club);
+  }
+  .teamPlan summary::-webkit-details-marker {
+    display: none;
+  }
+  .teamPlan summary svg:last-child {
+    margin-left: auto;
+  }
+  .teamPlan[open] summary svg:last-child {
+    transform: rotate(90deg);
+  }
+  .teamPlan .splitRow {
+    justify-content: space-between;
+    border-block: 1px solid var(--line);
+    padding: 5px 0;
+  }
+  .teamPlan button {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 8px;
+  }
+  .teamPlan output {
+    display: block;
+    text-align: center;
+    margin: 12px 0 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .teamPlan a {
+    gap: 7px;
+    justify-content: center;
+    min-height: 48px;
+    color: #066744;
+    font-weight: 750;
+  }
+  #membership {
+    background: var(--night);
+    color: white;
+    border: 0;
+  }
+  #membership h2 {
+    color: white;
+  }
+  #membership p {
+    color: #d8e5fa;
+  }
+  #membership button {
+    background: var(--floodlight);
+    color: var(--night);
+    border: 0;
+  }
+  #gallery .gallery .caption {
+    font-weight: 700;
+    text-shadow: 0 1px 6px #000;
+  }
+  #contact {
+    background: #091b35;
+    border: 0;
+    color: #fff;
+  }
+  #contact :is(h3, .brand, .footBottom b) {
+    color: white;
+  }
+  #contact :is(a, p, .footBottom, button) {
+    color: #d3e0f5;
+  }
+  #contact .footBottom {
+    border-color: #33455f;
+  }
+  #contact :is(a:hover, button:hover, .brand small, .textButton, svg) {
+    color: var(--floodlight);
+  }
+  @media (max-width: 1150px) {
+    .startChoices {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .startChoices button:nth-child(4) {
+      display: none;
+    }
+    .startChoices button {
+      padding: 10px;
+    }
+    .startChoices button span {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 1020px) {
+    #venueTitle {
+      font-size: 7.6vw;
+    }
+    .matchIntro.wrap {
+      min-height: 445px;
+      grid-template-columns: 55% 45%;
+      padding-block: 32px;
+    }
+    #home .matchPhoto figcaption {
+      right: 4%;
+      gap: 12px;
+    }
+    #home .matchActions a:first-child {
+      gap: 10px;
+    }
+    #home .matchLead p {
+      max-width: 340px;
+    }
+    .kickoff .wrap {
+      gap: 16px;
+    }
+    .firstUp {
+      gap: 8px;
+    }
+    .firstUp h2 {
+      font-size: 16px;
+    }
+    .firstUp span {
+      font-size: 12px;
+    }
+    .startChoices {
+      gap: 7px;
+    }
+    .startChoices button > svg {
+      display: none;
+    }
+    #home .matchControls span {
+      display: none;
+    }
+  }
+  @media (max-width: 890px) {
+    .startChoices {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .startChoices button:nth-child(3) {
+      display: none;
+    }
+    #home .openNow {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    .matchIntro.wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto clamp(158px, 43vw, 260px) auto;
+      min-height: 0;
+      gap: 0;
+      padding: 22px 0 23px;
+    }
+    #home .matchLead {
+      margin-bottom: 0;
+      pointer-events: none;
+    }
+    #home .openNow a {
+      pointer-events: auto;
+    }
+    #home .matchLead p {
+      display: none;
+    }
+    #venueTitle {
+      font-size: clamp(44px, 12.7vw, 76px);
+      line-height: 0.95;
+      margin: 15px 0 0 -0.02em;
+    }
+    #home .matchPhoto {
+      top: 0;
+      bottom: auto;
+      left: 0;
+      width: 100%;
+      height: calc(
+        clamp(158px, 43vw, 260px) + clamp(136px, 25vw + 56px, 209px)
+      );
+    }
+    #home .matchEnlarge img {
+      object-position: 54% 42%;
+    }
+    #home .matchEnlarge:after {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(6, 20, 43, 0.92),
+          #0719347d 31%,
+          #08193200 60%,
+          #08193259 80%,
+          var(--night)
+        ),
+        linear-gradient(110deg, #07193396, transparent 74%);
+    }
+    #home .matchPhoto figcaption {
+      inset: auto 4% 12px 4%;
+      justify-content: space-between;
+    }
+    #home .matchSource {
+      font-size: 12px;
+    }
+    #home .matchControls button {
+      width: 40px;
+      height: 40px;
+    }
+    #home .matchDetails {
+      margin-top: 6px;
+    }
+    #home .matchRates {
+      margin-bottom: 15px;
+    }
+    #home .matchRates button {
+      min-height: 52px;
+    }
+    #home .matchRates small {
+      font-size: 12px;
+    }
+    #home .matchRates button span small {
+      font-size: 11px;
+    }
+    #home .matchActions {
+      gap: 10px;
+    }
+    #home .matchActions a {
+      min-height: 48px;
+    }
+    #home .openNow {
+      font-size: 12px;
+    }
+    .kickoff .wrap {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      padding: 10px 0 16px;
+    }
+    .firstUp {
+      gap: 9px;
+    }
+    .firstUp div {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .firstUp svg {
+      width: 19px;
+    }
+    .firstUp h2 {
+      font-size: 15px;
+    }
+    .firstUp span {
+      display: none;
+    }
+    .kickoff a {
+      grid-area: 1/2;
+      font-size: 13px;
+    }
+    .startChoices {
+      grid-column: 1/-1;
+      gap: 9px;
+    }
+    .startChoices button {
+      padding: 9px 11px;
+    }
+    .startChoices button > svg {
+      display: block;
+    }
+    .startChoices strong {
+      font-size: 15px;
+    }
+    #booking {
+      padding-top: 24px;
+    }
+    #booking .dates button strong {
+      font-size: 18px;
+    }
+    #booking .dates button {
+      padding: 6px 0;
+    }
+    #booking .slots small {
+      font-size: 12px;
+    }
+    #booking .slots button {
+      padding: 8px 2px;
+      min-width: 0;
+      min-height: 62px;
+    }
+    .dayCount {
+      font-size: 10px;
+      letter-spacing: -0.025em;
+    }
+    .slotOptions {
+      font-size: 12px;
+      min-height: 26px;
+    }
+    #booking .mobileBar {
+      box-shadow: 0 -5px 24px #152e5317;
+    }
+    #booking .sports button[aria-pressed='true'] {
+      padding-inline: 6px;
+    }
+    body :is(input, select, textarea) {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 359px) {
+    #home .matchRates button span small {
+      font-size: 10px;
+    }
+    #home .matchRates button + button {
+      padding-left: 4%;
+    }
+    #home .openNow {
+      font-size: 11px;
+    }
+    #venueTitle {
+      font-size: 12.6vw;
+    }
+    .startChoices button {
+      padding: 8px;
+    }
+    .startChoices button span {
+      font-size: 11px;
+    }
+    .startChoices button > svg {
+      display: none;
+    }
+    #booking .dates {
+      gap: 4px;
+    }
+    .dayCount {
+      font-size: 9px;
+    }
+    #booking .slots {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+@media screen {
+  #gallery.wrap {
+    padding-top: clamp(32px, 3.6vw, 70px);
+  }
+  .desk .titleRow h2 {
+    font:
+      800 clamp(24px, 2.5vw, 36px) / 1.15 Jakarta,
+      sans-serif;
+    letter-spacing: -0.045em;
+  }
+  .desk .ownerHero,
+  .desk .counter8 header {
+    background: linear-gradient(113deg, #081932, #123567);
+    border: 0;
+    border-left: 5px solid var(--floodlight);
+    border-radius: 15px;
+  }
+  .desk .counter8 header {
+    position: static;
+  }
+  .desk .ownerHero .eyebrow,
+  .desk .counter8 header small {
+    color: var(--floodlight);
+  }
+  .desk .ownerHero .heroAction,
+  .desk .counter8 header button {
+    background: var(--floodlight);
+    border-color: transparent;
+    color: var(--night);
+    font-weight: 800;
+  }
+  .desk .ownerOverview .numbers button {
+    padding: 17px;
+  }
+  .desk .ownerOverview .numbers button span,
+  .counter8Metrics span {
+    color: #3c526f;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .desk .ownerOverview .numbers button strong {
+    font-weight: 800;
+    color: #0d2444;
+  }
+  .desk .ownerOverview .numbers button:hover,
+  .desk .listEntry:hover {
+    background: #f0f6ff;
+  }
+  .desk .ledger,
+  .desk .panel {
+    border-radius: 16px;
+  }
+  .desk .alertBell {
+    position: relative;
+    color: var(--ink);
+  }
+  .alertBell b {
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    border-radius: 20px;
+    padding: 2px 5px;
+    color: #fff;
+    background: #be2a30;
+    border: 2px solid white;
+    min-width: 20px;
+    line-height: 1.2;
+    font-size: 11px;
+  }
+  .bookingSignal {
+    position: fixed;
+    z-index: 40;
+    right: 18px;
+    bottom: calc(15px + var(--dock));
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: min(365px, calc(100vw - 36px));
+    padding: 15px 14px;
+    color: white;
+    background: var(--night);
+    border-left: 4px solid var(--floodlight);
+    border-radius: 12px;
+    box-shadow: 0 9px 35px #07173040;
+    font-size: 14px;
+  }
+  .bookingSignal span {
+    display: block;
+    color: #e2ebfb;
+    font-size: 13px;
+  }
+  .bookingSignal > svg {
+    color: var(--floodlight);
+  }
+  .bookingSignal button,
+  .staffInbox .inboxHead button {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    height: 42px;
+    width: 42px;
+    background: #ffffff14;
+    border-radius: 50%;
+    color: inherit;
+  }
+  .desk .staffInbox {
+    width: min(430px, 94vw);
+    max-width: none;
+    padding: 0 20px 20px;
+    border: 0;
+    border-radius: 20px;
+    max-height: 85dvh;
+    overflow: auto;
+    color: var(--ink);
+    background: white;
+    box-shadow: 0 22px 60px #04183a30;
+  }
+  .staffInbox::backdrop {
+    background: #06142d88;
+  }
+  .inboxHead,
+  .inboxActions,
+  .sportFilter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .inboxHead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: white;
+    padding: 15px 0 10px;
+  }
+  .staffInbox .inboxHead button {
+    background: #eff4fb;
+  }
+  .staffInbox h3 {
+    font-size: 20px;
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .inboxActions {
+    justify-content: space-between;
+  }
+  .inboxActions button,
+  .sportFilter button {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--club);
+    min-height: 42px;
+  }
+  .inboxRows {
+    display: grid;
+    gap: 7px;
+    margin: 10px 0 16px;
+  }
+  .inboxRows button {
+    display: grid;
+    position: relative;
+    gap: 3px;
+    padding: 13px 36px 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: left;
+    color: var(--ink);
+  }
+  .inboxRows button.unread {
+    background: #eff5ff;
+    border-color: #aecbf9;
+    border-left: 4px solid var(--club);
+  }
+  .inboxRows button:hover {
+    border-color: var(--club);
+  }
+  .inboxRows span,
+  .inboxRows small {
+    font-size: 13px;
+    color: #3a526e;
+  }
+  .inboxRows svg {
+    position: absolute;
+    top: 16px;
+    right: 15px;
+    color: var(--club);
+  }
+  .sportFilter {
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 14px 0 4px;
+  }
+  .sportFilter button {
+    background: #eff4fb;
+    border-radius: 8px;
+    color: #405675;
+    padding: 0 14px;
+  }
+  .sportFilter button[aria-pressed='true'] {
+    color: #fff;
+    background: var(--club);
+  }
+  @media (min-width: 1051px) {
+    .desk .rail {
+      background: var(--night);
+      border: 0;
+      color: white;
+    }
+    .desk .rail .brand {
+      color: white;
+    }
+    .desk .rail .brand small {
+      color: var(--floodlight);
+    }
+    .desk .rail > small,
+    .desk .who small {
+      color: #b6c9e8;
+    }
+    .desk .railLinks button,
+    .desk .toSite,
+    .desk .who button {
+      color: #d6e3f6;
+      border-radius: 10px;
+    }
+    .desk .railLinks button:hover,
+    .desk .toSite:hover {
+      background: #1d3459;
+    }
+    .desk .railLinks button[aria-current] {
+      color: #fff;
+      background: #1b51cb;
+    }
+    .desk .railLinks button b {
+      background: var(--floodlight);
+      color: #07172f;
+    }
+    .desk .who {
+      border-color: #304260;
+    }
+  }
+  @media (max-width: 1050px) {
+    .workspace .bookingSignal {
+      bottom: calc(84px + var(--safe));
+    }
+    .desk .railLinks button {
+      border-radius: 9px;
+    }
+  }
+  @media (max-width: 600px) {
+    .desk .ownerOverview .numbers button {
+      padding: 12px;
+    }
+    .desk .ownerOverview .numbers button span {
+      font-size: 12px;
+    }
+    .desk .deskTop {
+      padding: 0 10px;
+      gap: 6px;
+    }
+    .desk .deskTop > div {
+      gap: 5px;
+    }
+    .desk .deskTop strong {
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .desk .deskTop button {
+      min-width: 38px;
+    }
+    .desk .sportFilter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .desk .sportFilter button {
+      padding: 0 6px;
+    }
+    .bookingSignal {
+      font-size: 13px;
+      gap: 8px;
+      padding: 10px;
+    }
+    .bookingSignal span {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 400px) {
+    .desk .deskTop .pulse {
+      font-size: 0;
+      gap: 0;
+    }
+    .desk .deskTop button {
+      min-width: 36px;
+    }
+    .desk .deskTop > div + div {
+      gap: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .matchLead,
+    .bookingSignal {
+      animation: stadiumIn 0.35s ease-out both;
+    }
+    .matchDetails {
+      animation: stadiumIn 0.38s 0.06s ease-out both;
+    }
+    @keyframes stadiumIn {
+      from {
+        opacity: 0;
+        transform: translateY(9px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+@media screen {
+  .openingStatus {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    min-height: 69px;
+    font-size: 14px;
+    color: #425875;
+  }
+  .firstUp small {
+    display: none;
+  }
+  .reportTools,
+  .reportTools > div,
+  .reportTools button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reportTools {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 5px 0 0;
+  }
+  .reportTools h3 {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.04em;
+  }
+  .reportTools input,
+  .reportTools button {
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 7px;
+    font-size: 14px;
+    font-weight: 650;
+    width: auto;
+    min-width: 0;
+    min-height: 42px;
+  }
+  .reportTools button {
+    justify-content: center;
+    min-width: 40px;
+  }
+  .reportTools button:last-child {
+    padding-inline: 12px;
+    color: var(--club);
+  }
+  .reportTools button:hover {
+    background: #e9f3ff;
+  }
+  @media (max-width: 760px) {
+    .firstUp small {
+      display: inline;
+      font-size: 11px;
+      color: #435974;
+    }
+    .openingStatus {
+      min-height: 61px;
+    }
+    .reportTools > div {
+      width: 100%;
+      gap: 5px;
+    }
+    .reportTools input {
+      flex: 1;
+      width: 0;
+    }
+  }
+  @media (max-width: 359px) {
+    .firstUp small {
+      display: none;
+    }
+  }
+}

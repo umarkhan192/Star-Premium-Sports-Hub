@@ -1,6 +1,7 @@
 import Calendar7 from './calendar7'
 import { useState, useRef } from 'react'
 import {
+  Bell,
   LogOut,
   Plus,
   ArrowLeft,
@@ -42,6 +43,8 @@ import { StaffReward } from './membership'
 import Overview, { BookingList } from './overview'
 import { Logo, Method, Slip, EventLine } from './shared'
 type Props = {
+  unread: string[]
+  dismiss: (id?: string) => void
   view: View
   send: (f: FormDataMap, done?: (b?: Booking) => void) => Promise<void>
   busy: boolean
@@ -73,6 +76,8 @@ export default function Staff({
   refresh,
   clearError,
   demo,
+  unread,
+  dismiss,
 }: Props) {
   const content = useRef<HTMLDivElement>(null)
   const [status, statusOf] = useState(''),
@@ -102,11 +107,14 @@ export default function Staff({
     ['Sales less expenses', stats.sales - stats.costs],
     ['Net cash movement', stats.cash],
   ]
+  const inbox = useRef<HTMLDialogElement>(null)
+  const [sport, setSport] = useState(-1)
   const rows =
     tab !== 'Bookings'
       ? []
       : v.bookings.filter(
           (x) =>
+            (sport < 0 || x.a === sport) &&
             (!filter || date(x.start) === filter) &&
             (!status ||
               (status === 'Unpaid'
@@ -124,6 +132,10 @@ export default function Staff({
         )
   if (status === 'Upcoming' || filter || status === 'Pending')
     rows.sort((a, b) => a.start - b.start)
+  const unreadSet = new Set(unread)
+  const notifications = v.bookings.filter(
+    (x, index) => index < 10 || unreadSet.has(x.id),
+  )
   const pending = v.bookings.filter((x) => x.status === 'Pending').length
   function resetView() {
     note('')
@@ -132,6 +144,7 @@ export default function Staff({
   }
   function go(t: string, d = '', s = '', ref = '') {
     resetView()
+    setSport(-1)
     switchTo(t)
     pick(ref)
     search('')
@@ -139,8 +152,8 @@ export default function Staff({
     setFilter(d)
     showMore(20)
     if (t === 'Accounts') {
-      setFrom(today())
-      setTo(today())
+      setFrom(d || today())
+      setTo(d || today())
     }
   }
   function detail(ref: string) {
@@ -159,7 +172,7 @@ export default function Staff({
     ...(owner ? [{ name: 'Settings', icon: Settings2 }] : []),
   ]
   const invalidDates = !from || !to || from > to
-  const filtered = status || query || filter
+  const filtered = status || query || filter || sport >= 0
   const [updating, spinning] = useState(false)
 
   const change = (f: FormDataMap, msg: string, done?: () => void) => {
@@ -212,6 +225,69 @@ export default function Staff({
   }
   return (
     <div className={'desk ' + v.role}>
+      <dialog
+        ref={inbox}
+        className="staffInbox noPrint"
+        aria-label="Booking notifications"
+      >
+        <div className="inboxHead">
+          <h3>Booking notifications</h3>
+          <button
+            type="button"
+            aria-label="Close notifications"
+            onClick={() => inbox.current?.close()}
+          >
+            <X size={20} />
+          </button>
+        </div>
+        <div className="inboxActions">
+          <button
+            onClick={() => {
+              inbox.current?.close()
+              go('Bookings', '', 'Pending')
+            }}
+          >
+            Pending ({pending})
+          </button>
+          <button disabled={!unread.length} onClick={() => dismiss()}>
+            Mark all as read
+          </button>
+        </div>
+        <div className="inboxRows">
+          {!v.bookings.length && <p>No bookings yet.</p>}
+          {notifications.map((x) => (
+            <button
+              key={x.id}
+              className={unreadSet.has(x.id) ? 'unread' : ''}
+              onClick={() => {
+                inbox.current?.close()
+                dismiss(x.id)
+                go('Bookings', '', '', x.id)
+              }}
+            >
+              <b>
+                {activities[x.a]} · {x.status}
+              </b>
+              <span>
+                {stamp(x.start)} · {range(x.start, x.duration)}
+              </span>
+              <small>
+                {x.id} · {money(x.total)}
+              </small>
+              <ArrowUpRight size={18} />
+            </button>
+          ))}
+        </div>
+        <button
+          className="primary full"
+          onClick={() => {
+            inbox.current?.close()
+            go('Bookings')
+          }}
+        >
+          All bookings
+        </button>
+      </dialog>
       <div className="rail noPrint">
         <button
           aria-label="Back to website"
@@ -277,6 +353,17 @@ export default function Staff({
           </div>
           <div>
             <button
+              type="button"
+              className="alertBell"
+              aria-label={'Booking notifications, ' + unread.length + ' unread'}
+              onClick={() => inbox.current?.showModal()}
+            >
+              <Bell size={19} />
+              {unread.length > 0 && (
+                <b>{unread.length > 9 ? '9+' : unread.length}</b>
+              )}
+            </button>
+            <button
               className="refresh"
               onClick={async () => {
                 spinning(true)
@@ -341,14 +428,76 @@ export default function Staff({
           {tab === 'Bookings' && !b && (
             <>
               {!manager && (
-                <section className="counter8 noPrint" aria-label="Cashier quick actions">
-                  <header><div><small>STAR PREMIUM / COUNTER</small><h3>Matchday desk</h3><p>Manage today's bookings and collect outstanding balances.</p></div><button type="button" onClick={() => book()}><Plus size={18} /> Walk-in booking</button></header>
+                <section
+                  className="counter8 noPrint"
+                  aria-label="Cashier quick actions"
+                >
+                  <header>
+                    <div>
+                      <small>FRONT DESK</small>
+                      <h3>{stamp(midnight(today()))}</h3>
+                      <p>
+                        {pending
+                          ? pending + ' pending · Review the booking queue'
+                          : 'No pending requests'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => go('Bookings', '', 'Unpaid')}
+                    >
+                      View balances <ArrowUpRight size={17} />
+                    </button>
+                  </header>
                   <div className="counter8Metrics">
-                    <button type="button" onClick={() => go('Bookings', today(), 'Active')}><span>Today's active bookings</span><strong>{v.bookings.filter(x => date(x.start) === today() && x.status !== 'Cancelled').length}</strong></button>
-                    <button type="button" onClick={() => go('Bookings', '', 'Pending')}><span>Pending requests</span><strong>{pending}</strong></button>
-                    <button type="button" onClick={() => go('Bookings', '', 'Unpaid')}><span>Bookings with balance due</span><strong>{v.bookings.filter(x => x.status !== 'Cancelled' && paid(x) < x.total).length}</strong></button>
+                    <button
+                      type="button"
+                      onClick={() => go('Bookings', today(), 'Active')}
+                    >
+                      <span>Today's active bookings</span>
+                      <strong>
+                        {
+                          v.bookings.filter(
+                            (x) =>
+                              date(x.start) === today() &&
+                              x.status !== 'Cancelled',
+                          ).length
+                        }
+                      </strong>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go('Bookings', '', 'Pending')}
+                    >
+                      <span>Pending requests</span>
+                      <strong>{pending}</strong>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go('Bookings', '', 'Unpaid')}
+                    >
+                      <span>Bookings with balance due</span>
+                      <strong>
+                        {
+                          v.bookings.filter(
+                            (x) =>
+                              x.status !== 'Cancelled' && paid(x) < x.total,
+                          ).length
+                        }
+                      </strong>
+                    </button>
                   </div>
-                  <div className="counter8Actions"><button type="button" onClick={() => go('Bookings', '', 'Upcoming')}>Upcoming matches <ArrowUpRight size={16}/></button><button type="button" onClick={() => go('Bookings')}>All bookings <ArrowUpRight size={16}/></button></div>
+                  <div className="counter8Actions">
+                    <button
+                      type="button"
+                      onClick={() => go('Bookings', '', 'Upcoming')}
+                    >
+                      Upcoming matches <ArrowUpRight size={16} />
+                    </button>
+                    <button type="button" onClick={() => go('Bookings')}>
+                      All bookings <ArrowUpRight size={16} />
+                    </button>
+                  </div>
                 </section>
               )}
               <Calendar7 v={v} book={book} open={detail} />
@@ -403,6 +552,24 @@ export default function Staff({
                       </option>
                     ))}
                   </select>
+                </div>
+                <div
+                  className="sportFilter"
+                  role="group"
+                  aria-label="Filter by activity"
+                >
+                  {['All activities', ...activities].map((name, i) => (
+                    <button
+                      key={name}
+                      aria-pressed={sport === i - 1}
+                      onClick={() => {
+                        setSport(i - 1)
+                        showMore(20)
+                      }}
+                    >
+                      {name}
+                    </button>
+                  ))}
                 </div>
                 <div className="quickFilter">
                   <button
@@ -499,22 +666,72 @@ export default function Staff({
                     <br />
                     Booked by {b.by}
                   </p>
-                  {manager && ['Pending', 'Confirmed'].includes(b.status) && b.start >= timeNow() && (
-                    <form key={b.id + ':' + b.start} onSubmit={e => {
-                      const f = fields(e)
-                      if (confirm('Move this booking while keeping its original price and payments?'))
-                        change({action: 'reschedule', id: b.id, start: midnight(f.day) + Number(f.hour)}, 'Booking rescheduled')
-                    }}>
-                      <h3>Reschedule booking</h3>
-                      <p>Original duration, price and payments stay unchanged.</p>
-                      <label>New date <input type="date" name="day" min={today()} defaultValue={date(b.start)} required /></label>
-                      <label>Start hour <select name="hour" defaultValue={b.start % 24}>{Array.from({length:24}, (_,h) => <option key={h} value={h}>{clock(h)}</option>)}</select></label>
-                      <button className="ghost" disabled={busy}>Move booking</button>
-                    </form>
-                  )}
+                  {manager &&
+                    ['Pending', 'Confirmed'].includes(b.status) &&
+                    b.start >= timeNow() && (
+                      <form
+                        key={b.id + ':' + b.start}
+                        onSubmit={(e) => {
+                          const f = fields(e)
+                          if (
+                            confirm(
+                              'Move this booking while keeping its original price and payments?',
+                            )
+                          )
+                            change(
+                              {
+                                action: 'reschedule',
+                                id: b.id,
+                                start: midnight(f.day) + Number(f.hour),
+                              },
+                              'Booking rescheduled',
+                            )
+                        }}
+                      >
+                        <h3>Reschedule booking</h3>
+                        <p>
+                          Original duration, price and payments stay unchanged.
+                        </p>
+                        <label>
+                          New date{' '}
+                          <input
+                            type="date"
+                            name="day"
+                            min={today()}
+                            defaultValue={date(b.start)}
+                            required
+                          />
+                        </label>
+                        <label>
+                          Start hour{' '}
+                          <select name="hour" defaultValue={b.start % 24}>
+                            {Array.from({ length: 24 }, (_, h) => (
+                              <option key={h} value={h}>
+                                {clock(h)}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <button className="ghost" disabled={busy}>
+                          Move booking
+                        </button>
+                      </form>
+                    )}
                   <section>
                     <h3>Customer booking history</h3>
-                    <BookingList items={v.bookings.filter(x => x.id !== b.id && (b.memberId ? x.memberId === b.memberId : x.phone === b.phone)).slice(0, 10)} open={detail} compact />
+                    <BookingList
+                      items={v.bookings
+                        .filter(
+                          (x) =>
+                            x.id !== b.id &&
+                            (b.memberId
+                              ? x.memberId === b.memberId
+                              : x.phone === b.phone),
+                        )
+                        .slice(0, 10)}
+                      open={detail}
+                      compact
+                    />
                   </section>
                   <StaffReward
                     b={b}
@@ -1058,12 +1275,24 @@ export default function Staff({
                   </label>
                 ))}
               </div>
-              <p>Optional Saturday and Sunday cricket rates. Leave blank to use regular rates.</p>
+              <p>
+                Optional Saturday and Sunday cricket rates. Leave blank to use
+                regular rates.
+              </p>
               <div className="actions">
                 {(['weekendDay', 'weekendNight'] as const).map((k) => (
                   <label key={k}>
-                    {k === 'weekendDay' ? 'Weekend day' : 'Weekend night'} · Rs. / hr
-                    <input type="number" min={1} max={1000000} step={1} name={k} defaultValue={c[k] ?? ''} placeholder="Regular rate" />
+                    {k === 'weekendDay' ? 'Weekend day' : 'Weekend night'} · Rs.
+                    / hr
+                    <input
+                      type="number"
+                      min={1}
+                      max={1000000}
+                      step={1}
+                      name={k}
+                      defaultValue={c[k] ?? ''}
+                      placeholder="Regular rate"
+                    />
                   </label>
                 ))}
               </div>

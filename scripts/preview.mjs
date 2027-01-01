@@ -20,7 +20,18 @@ const photos = Object.fromEntries(
     return [name, file(name, 'image/' + name.split('.')[1])]
   }),
 )
-const css = ['styles', 'venue', 'desk', 'club', 'matchday']
+const css = [
+  'styles',
+  'venue',
+  'desk',
+  'club',
+  'matchday',
+  'owner6',
+  'calendar7',
+  'counter8',
+  'invoice8',
+  'stadium',
+]
   .map((n) => readFileSync('app/' + n + '.css', 'utf8'))
   .join('\n')
   .replace(

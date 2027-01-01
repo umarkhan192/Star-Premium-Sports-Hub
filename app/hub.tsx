@@ -51,6 +51,7 @@ import {
 import { address, email, chat, contact, map, venue, photo } from '../lib/info'
 import { Whats, Logo, Modal, Method, Slip, EventLine } from './shared'
 import Staff from './staff'
+import { OpeningStrip, TeamPlan } from './matchTools'
 import { SiteNav, Sport, navigation } from './navigation'
 import { MemberForm, MemberPage } from './membership'
 import { Images, CalendarCheck, CheckCircle2 } from 'lucide-react'
@@ -91,6 +92,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
     [qty, quantity] = useState(1),
     [duration, durationOf] = useState(1),
     [selected, select] = useState<number | null>(null)
+  const [freeOnly, setFreeOnly] = useState(false)
   const [period, segment] = useState('All'),
     [peek, reveal] = useState(false)
   const storageKey = demo ? 'star-preview-last-v3' : 'star-last-false'
@@ -108,7 +110,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
   const member = view.member,
     staff = view.role !== 'guest',
     c = view.settings
-  const bookingNotice = useBookingAlerts(view, demo)
+  const { bookingNotice, unread, dismiss } = useBookingAlerts(view, demo)
   const refresh = useCallback(async () => {
     const n = ++seq.current
     try {
@@ -231,18 +233,30 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
     now && sync === 'ok'
       ? findOpening(taken, 0, now, 1, base + 24 * 90, c)
       : null
-  const upcomingLabel =
-    upcoming === null
-      ? ''
-      : date(upcoming) === today()
-        ? 'Today'
-        : date(upcoming) === date(base + 24)
-          ? 'Tomorrow'
-          : stamp(upcoming)
+  const openings: number[] = []
+  if (upcoming !== null) {
+    for (let t = upcoming; t < base + 90 * 24 && openings.length < 4; t++)
+      if (!taken.has(t)) openings.push(t)
+  }
+  const slotCost = (t: number) =>
+    hours(t, duration).reduce((sum, h) => sum + price(a, h, c) * qty, 0)
+  const readyQty = Number.isInteger(qty) && qty >= 1 && qty <= 999999
+  const dayRate = first ? price(0, first + c.dayAt, c) : c.day
+  const nightRate = first ? price(0, first + c.nightAt, c) : c.night
+  const rateFor = (period: string, fallback: number) => {
+    const next =
+      now && sync === 'ok'
+        ? findOpening(taken, 0, now, 1, base + 90 * 24, c, period)
+        : null
+    return next === null ? fallback : price(0, next, c)
+  }
+  const nextDayRate = rateFor('Day', c.day)
+  const nextNightRate = rateFor('Night', c.night)
   const games = view.games
     .filter((g) => g.start + g.duration > now)
     .sort((x, y) => x.start - y.start)
   function setActivity(i: number) {
+    setFreeOnly(false)
     segment('All')
     choose(i)
     quantity(1)
@@ -408,7 +422,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                 <br />
                 <em>in Samundri.</em>
               </h1>
-              <p>Reserve the whole ground for your team, by the hour.</p>
+              <p>Book the entire ground for your team, day or night.</p>
             </div>
             <figure
               className="matchPhoto"
@@ -487,11 +501,17 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
               </figcaption>
             </figure>
             <div className="matchDetails">
-              <div className="matchRates">
+              <div
+                className="matchRates"
+                aria-label="Hourly rates at the next opening for each period"
+                role="group"
+              >
                 <button
                   type="button"
                   onClick={() => browsePeriod('Day')}
-                  aria-label={'See day slots, ' + money(c.day) + ' per hour'}
+                  aria-label={
+                    'See day slots, ' + money(nextDayRate) + ' per hour'
+                  }
                 >
                   <span>
                     <Sun size={18} />
@@ -500,13 +520,13 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                       {clock(c.dayAt)} – {clock(c.nightAt)}
                     </small>
                   </span>
-                  <b>{money(c.day)}</b> <small>/ hour</small>
+                  <b>{money(nextDayRate)}</b> <small>/ hour</small>
                 </button>
                 <button
                   type="button"
                   onClick={() => browsePeriod('Night')}
                   aria-label={
-                    'See night slots, ' + money(c.night) + ' per hour'
+                    'See night slots, ' + money(nextNightRate) + ' per hour'
                   }
                 >
                   <span>
@@ -516,7 +536,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                       {clock(c.nightAt)} – {clock(c.dayAt)}
                     </small>
                   </span>
-                  <b>{money(c.night)}</b> <small>/ hour</small>
+                  <b>{money(nextNightRate)}</b> <small>/ hour</small>
                 </button>
               </div>
               <div className="matchActions">
@@ -524,40 +544,27 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                   href="#booking"
                   onClick={() => {
                     if (a !== 0 || period !== 'All') setActivity(0)
+                    setFreeOnly(false)
                   }}
                 >
-                  Choose a time <ArrowRight size={19} />
+                  Find a slot <ArrowRight size={19} />
                 </a>
                 <a href={chat} target="_blank" rel="noreferrer">
                   <Whats /> WhatsApp
                 </a>
               </div>
-              <div className="quickOpen">
-                {upcoming !== null ? (
-                  <button onClick={() => jumpTo(upcoming, true)}>
-                    <CalendarCheck size={17} />
-                    <span>Next slot</span>{' '}
-                    <b>
-                      {upcomingLabel}, {clock(upcoming)} – {clock(upcoming + 1)}
-                    </b>
-                    <ChevronRight size={16} />
-                  </button>
-                ) : sync === 'offline' ? (
-                  <button onClick={refresh}>
-                    <RefreshCw size={16} />
-                    Retry availability
-                  </button>
-                ) : (
-                  <small>
-                    {sync === 'ok'
-                      ? 'No free cricket slots in the next 90 days.'
-                      : 'Checking availability…'}
-                  </small>
-                )}
-              </div>
             </div>
           </div>
         </section>
+        <OpeningStrip
+          times={openings}
+          settings={c}
+          base={base}
+          choose={(t) => jumpTo(t, true)}
+          reset={() => setActivity(0)}
+          sync={sync}
+          refresh={refresh}
+        />
         <section id="booking" className="wrap section">
           <div className="reserveHead">
             <div className="sectionTitle">
@@ -680,6 +687,15 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                           {t === base ? 'Today' : stamp(t).slice(0, 3)}
                         </small>
                         <strong>{date(t).slice(-2)}</strong>
+                        {sync === 'ok' && (
+                          <span className="dayCount">
+                            {
+                              hours(t, 24).filter((h) => shown(h) && valid(h))
+                                .length
+                            }{' '}
+                            open
+                          </span>
+                        )}
                       </button>
                     ))
                   : null}
@@ -736,11 +752,11 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                   <div className="pricing">
                     <span>
                       <Sun />
-                      {clock(c.dayAt)} · {money(c.day)}
+                      {clock(c.dayAt)} · {money(dayRate)}
                     </span>
                     <span>
                       <Moon />
-                      {clock(c.nightAt)} · {money(c.night)}
+                      {clock(c.nightAt)} · {money(nightRate)}
                     </span>
                   </div>
                 )}
@@ -795,7 +811,7 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                       onClick={() => jumpTo(nextStart)}
                     >
                       <Zap size={14} />
-                      Next free ·{' '}
+                      Next slot ·{' '}
                       {date(nextStart) === day
                         ? ''
                         : stamp(nextStart).split(', ').at(-1) + ' '}
@@ -803,36 +819,58 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                     </button>
                   )}
                 </div>
-                <div className="slots">
-                  {visibleTimes.map((t) => (
+                <div className="slotOptions">
+                  <span>
+                    {duration}h total
+                    {a
+                      ? ' · ' + qty + (qty === 1 ? ' child' : ' children')
+                      : ' · Full ground'}
+                  </span>
+                  {!a && (
                     <button
-                      key={t}
-                      disabled={!valid(t) || sync !== 'ok'}
-                      aria-pressed={start === t}
-                      onClick={() => select(start === t ? null : t)}
+                      type="button"
+                      aria-pressed={freeOnly}
+                      onClick={() => setFreeOnly(!freeOnly)}
                     >
-                      {start === t && (
-                        <CheckCircle2 className="selectedClock" size={13} />
-                      )}
-                      {clock(t)}
-                      <small>
-                        {valid(t)
-                          ? money(price(a, t, c))
-                          : taken.has(t)
-                            ? games.some(
-                                (g) =>
-                                  g.block &&
-                                  g.start <= t &&
-                                  g.start + g.duration > t,
-                              )
-                              ? 'Event'
-                              : 'Booked'
-                            : 'Unavailable'}
-                      </small>
+                      <i aria-hidden="true" />
+                      Available only
                     </button>
-                  ))}
+                  )}
                 </div>
-                {now > 0 && !visibleTimes.some(valid) && (
+                <div className="slots">
+                  {visibleTimes
+                    .filter((t) => !freeOnly || valid(t))
+                    .map((t) => (
+                      <button
+                        key={t}
+                        disabled={!valid(t) || sync !== 'ok'}
+                        aria-pressed={start === t}
+                        onClick={() => select(start === t ? null : t)}
+                      >
+                        {start === t && (
+                          <CheckCircle2 className="selectedClock" size={13} />
+                        )}
+                        {clock(t)}
+                        <small>
+                          {valid(t)
+                            ? readyQty
+                              ? money(slotCost(t))
+                              : 'Check qty'
+                            : taken.has(t)
+                              ? games.some(
+                                  (g) =>
+                                    g.block &&
+                                    g.start <= t &&
+                                    g.start + g.duration > t,
+                                )
+                                ? 'Event'
+                                : 'Booked'
+                              : 'Unavailable'}
+                        </small>
+                      </button>
+                    ))}
+                </div>
+                {now > 0 && sync === 'ok' && !visibleTimes.some(valid) && (
                   <div className="notice">
                     No matching start times left.{' '}
                     {first < base + 89 * 24 && (
@@ -887,6 +925,9 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
                 <strong>{start !== null ? money(total) : '—'}</strong>
               </div>
               {primary}
+              {start !== null && !staff && a === 0 && sync === 'ok' && (
+                <TeamPlan start={start} duration={duration} total={total} />
+              )}
               {!staff && a === 0 && (
                 <button className="pointsNote" onClick={() => account()}>
                   {member
@@ -1233,6 +1274,8 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
           {bookingNotice}
           <Staff
             key={view.role}
+            unread={unread}
+            dismiss={dismiss}
             {...{ view, send, busy, error, demo, sync, refresh }}
             clearError={() => setError('')}
             exit={() => open()}
@@ -1445,30 +1488,62 @@ export default function Hub({ demoCall }: { demoCall?: Call }) {
 
 function useBookingAlerts(view: ReturnType<typeof project>, demo: boolean) {
   const [unread, setUnread] = useState<string[]>([])
-  const memory = useRef(new Map<string, Set<string>>())
-  const {role, bookings} = view
+  const [signal, setSignal] = useState('')
+  useEffect(() => {
+    if (!signal) return
+    const timer = window.setTimeout(() => setSignal(''), 6500)
+    return () => window.clearTimeout(timer)
+  }, [signal])
+  const memory = useRef<
+    { key: string; seen: Set<string>; unread: string[] } | undefined
+  >(undefined)
+  const { role, bookings } = view
   const key = 'star-alerts-v1-' + (demo ? 'preview-' : 'live-') + role
   useEffect(() => {
     if (role === 'guest') {
+      memory.current = undefined
       setUnread([])
+      setSignal('')
       return
     }
-    let known = memory.current.get(key)
-    const first = !known
-    if (!known) {
+    const stored = (name: string): string[] | undefined => {
       try {
-        const raw = localStorage.getItem(key)
-        if (raw) known = new Set<string>(JSON.parse(raw))
+        const items: unknown = JSON.parse(localStorage.getItem(name) || 'null')
+        if (Array.isArray(items))
+          return items.filter((id) => typeof id === 'string')
       } catch {}
     }
-    const fresh = bookings.filter(b => b.status !== 'Cancelled' &&
-      (known ? !known.has(b.id) : b.status === 'Pending'))
-    const seen = new Set(known)
-    for (const b of bookings) seen.add(b.id)
-    memory.current.set(key, seen)
-    try { localStorage.setItem(key, JSON.stringify([...seen])) } catch {}
-    const ids = fresh.map(b => b.id)
-    setUnread(old => first ? ids : [...new Set([...ids, ...old])])
+    const state = memory.current?.key === key ? memory.current : undefined
+    const first = !state
+    const saved = first ? stored(key) : undefined
+    const known = state?.seen ?? (saved ? new Set(saved) : undefined)
+    const earlier = state?.unread ?? stored(key + '-unread') ?? []
+    const ids = bookings
+      .filter(
+        (b) =>
+          b.status !== 'Cancelled' &&
+          (known ? !known.has(b.id) : b.status === 'Pending'),
+      )
+      .map((b) => b.id)
+    const seen = new Set(bookings.map((b) => b.id))
+    const pendingIds = new Set([...ids, ...earlier])
+    const next = bookings
+      .filter((b) => b.status !== 'Cancelled' && pendingIds.has(b.id))
+      .map((b) => b.id)
+    if (
+      first ||
+      ids.length ||
+      seen.size !== known?.size ||
+      earlier.length !== next.length
+    ) {
+      memory.current = { key, seen, unread: next }
+      setUnread(next)
+      try {
+        localStorage.setItem(key, JSON.stringify([...seen]))
+        localStorage.setItem(key + '-unread', JSON.stringify(next))
+      } catch {}
+    }
+    if (ids.length) setSignal(ids[0])
     if (ids.length && !first) {
       try {
         const audio = new AudioContext()
@@ -1480,30 +1555,51 @@ function useBookingAlerts(view: ReturnType<typeof project>, demo: boolean) {
         tone.connect(gain).connect(audio.destination)
         tone.start()
         tone.stop(audio.currentTime + 0.36)
-        window.setTimeout(() => { void audio.close().catch(() => {}) }, 700)
+        window.setTimeout(() => {
+          void audio.close().catch(() => {})
+        }, 700)
       } catch {}
     }
   }, [bookings, key, role])
-  if (role === 'guest' || !unread.length) return null
-  const list = bookings.filter(b => unread.includes(b.id) && b.status !== 'Cancelled')
-  if (!list.length) return null
-  return (
-    <aside aria-label="Booking alerts" style={{
-      position:'fixed', bottom:'max(18px, env(safe-area-inset-bottom))', right:14,
-      width:'min(370px, calc(100vw - 28px))', maxHeight:'35dvh', overflow:'auto',
-      zIndex:9999, background:'#102d56',color:'white',padding:16,borderRadius:16,
-      boxShadow:'0 8px 35px #102d5633',fontSize:14,lineHeight:1.6
-    }}>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-        <strong role="status">Booking alerts ({list.length})</strong>
-        <button type="button" onClick={() => setUnread([])}
-          style={{background:'#eef5ff',color:'#12345a',padding:'6px 12px',borderRadius:9}}>Dismiss</button>
+  const unreadSet = new Set(unread)
+  const list =
+    role === 'guest'
+      ? []
+      : bookings.filter((b) => unreadSet.has(b.id) && b.status !== 'Cancelled')
+  const dismiss = (id?: string) => {
+    const next = id ? unread.filter((x) => x !== id) : []
+    if (memory.current?.key === key) memory.current.unread = next
+    setUnread(next)
+    if (!id || id === signal) setSignal('')
+    try {
+      localStorage.setItem(key + '-unread', JSON.stringify(next))
+    } catch {}
+  }
+  const latest = list.find((b) => b.id === signal)
+  const bookingNotice = latest ? (
+    <aside className="bookingSignal noPrint" role="status">
+      <CalendarCheck size={21} />
+      <div>
+        <b>
+          {list.length === 1
+            ? activities[latest.a] + ' · ' + latest.status
+            : list.length + ' booking alerts'}
+        </b>
+        <span>
+          {stamp(latest.start)} · {range(latest.start, latest.duration)}
+        </span>
+        <span>
+          {latest.id} · {money(latest.total)}
+        </span>
       </div>
-      {list.map(b => <div key={b.id} style={{borderTop:'1px solid #ffffff38',paddingTop:8,marginTop:8}}>
-        <strong>{activities[b.a]} · {b.status}</strong><br/>
-        {stamp(b.start)} · {range(b.start,b.duration)} PKT<br/>
-        {b.id} · {money(b.total)}
-      </div>)}
+      <button
+        type="button"
+        onClick={() => setSignal('')}
+        aria-label="Dismiss booking alerts"
+      >
+        <X size={18} />
+      </button>
     </aside>
-  )
+  ) : null
+  return { bookingNotice, unread: list.map((b) => b.id), dismiss }
 }
